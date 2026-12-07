@@ -1,0 +1,44 @@
+pipeline {
+    agent any
+
+    environment {
+        SONAR_HOST_URL = 'http://<SONARQUBE_PUBLIC_IP>:9000'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/70174709-art/Jenkins.git'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'sonar-scanner'
+                }
+            }
+        }
+
+        stage('Build & Deploy on Docker') {
+            steps {
+                sshPublisher(publishers: [
+                    sshPublisherDesc(
+                        configName: 'docker-server',
+                        transfers: [
+                            sshTransfer(
+                                sourceFiles: 'index.html,Dockerfile',
+                                execCommand: '''
+                                    docker stop my-web || true
+                                    docker rm my-web || true
+                                    docker build -t html-site .
+                                    docker run -d --name my-web -p 80:80 html-site
+                                '''
+                            )
+                        ]
+                    )
+                ])
+            }
+        }
+    }
+}
