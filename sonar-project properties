@@ -1,0 +1,3 @@
+sonar.projectKey=html-site
+sonar.projectName=html-site
+sonar.sources=.
