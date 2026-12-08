@@ -3,39 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIDRA | Moonlit Studio & Cloud Sanctuary</title>
+  <title>SIDRA | Midnight Nebula & Cloud Sanctuary</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --moon-blush: #F5D5E0;
-      --moon-peri: #6667AB;
-      --moon-orchid: #7B337E;
-      --moon-plum: #420D4B;
-      --moon-midnight: #210635;
-
-      --bg-body: #210635;
-      --bg-surface: rgba(66, 13, 75, 0.72);
-      --bg-glass: rgba(33, 6, 53, 0.82);
-      --text-primary: #F5D5E0;
-      --text-secondary: #d4b8c7;
-      --accent-main: #7B337E;
-      --accent-highlight: #6667AB;
-      --border-glow: rgba(245, 213, 224, 0.22);
-      --card-shadow: 0 18px 45px rgba(12, 2, 22, 0.55);
-      --hero-gradient: linear-gradient(135deg, #210635 0%, #420D4B 48%, #6667AB 100%);
-    }
-
-    body.blush-day-mode {
-      --bg-body: #F5D5E0;
-      --bg-surface: rgba(255, 255, 255, 0.88);
-      --bg-glass: rgba(245, 213, 224, 0.9);
-      --text-primary: #210635;
-      --text-secondary: #420D4B;
-      --accent-main: #7B337E;
-      --accent-highlight: #6667AB;
-      --border-glow: rgba(66, 13, 75, 0.2);
-      --card-shadow: 0 18px 40px rgba(66, 13, 75, 0.14);
-      --hero-gradient: linear-gradient(135deg, #F5D5E0 0%, #e4c6db 52%, #6667AB 100%);
+      --obsidian: #0E0810;
+      --midnight-violet: #271C36;
+      --twilight-purple: #3A2952;
+      --nebula-purple: #4E376E;
+      --starlight-violet: #6B4E90;
+      --text-white: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.16);
+      --shadow-deep: 0 20px 50px rgba(5, 2, 8, 0.85);
     }
 
     * {
@@ -47,10 +27,9 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-primary);
+      background-color: var(--obsidian);
+      color: var(--text-white);
       overflow-x: hidden;
-      transition: background-color 0.5s ease, color 0.5s ease;
     }
 
     #star-canvas {
@@ -62,29 +41,29 @@
       pointer-events: none;
     }
 
-    /* Top Celestial Ticker */
-    .moon-ticker {
+    /* Top Starlight Ticker */
+    .nebula-ticker {
       position: relative;
       z-index: 101;
-      background: linear-gradient(90deg, #210635, #7B337E, #6667AB, #420D4B);
-      color: #F5D5E0;
+      background: linear-gradient(90deg, var(--obsidian), var(--twilight-purple), var(--nebula-purple), var(--midnight-violet));
+      color: var(--text-white);
       text-align: center;
       padding: 9px 16px;
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      border-bottom: 1px solid rgba(245, 213, 224, 0.2);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Navbar */
+    /* Sticky Dark Glass Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--bg-glass);
+      background: rgba(14, 8, 16, 0.86);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-glow);
+      border-bottom: 1px solid var(--border-subtle);
       padding: 15px 6%;
       display: flex;
       justify-content: space-between;
@@ -96,7 +75,7 @@
       font-family: 'Cinzel', serif;
       font-size: 1.65rem;
       font-weight: 800;
-      color: var(--text-primary);
+      color: var(--text-white);
       text-decoration: none;
       letter-spacing: 3px;
       display: flex;
@@ -107,20 +86,20 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text-primary);
-      font-size: 0.85rem;
+      color: var(--text-white);
+      font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.8px;
       transition: opacity 0.25s;
     }
 
     .nav-links a:hover {
-      opacity: 0.75;
+      opacity: 0.72;
     }
 
     .nav-controls {
@@ -130,10 +109,10 @@
     }
 
     .icon-pill {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-glow);
-      padding: 8px 15px;
+      background: var(--midnight-violet);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 16px;
       border-radius: 50px;
       font-size: 0.8rem;
       font-weight: 700;
@@ -142,23 +121,23 @@
     }
 
     .icon-pill:hover {
-      background: #7B337E;
-      color: #F5D5E0;
-      border-color: #F5D5E0;
+      background: var(--starlight-violet);
+      border-color: var(--text-white);
     }
 
-    /* Hero Slider */
+    /* Hero Carousel Section */
     .hero {
       position: relative;
       z-index: 1;
-      background: var(--hero-gradient);
+      background: radial-gradient(circle at 75% 20%, rgba(107, 78, 144, 0.35), transparent 55%),
+                  linear-gradient(160deg, var(--obsidian) 0%, var(--midnight-violet) 52%, var(--twilight-purple) 100%);
       min-height: 78vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 75px 8%;
-      border-bottom: 1px solid var(--border-glow);
+      border-bottom: 1px solid var(--border-subtle);
       overflow: hidden;
     }
 
@@ -177,51 +156,36 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .moon-badge {
+    .nebula-badge {
       display: inline-block;
       padding: 7px 22px;
       border-radius: 50px;
-      background: rgba(245, 213, 224, 0.14);
-      border: 1px solid rgba(245, 213, 224, 0.45);
-      color: #F5D5E0;
-      font-size: 0.76rem;
+      background: rgba(58, 41, 82, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--text-white);
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       margin-bottom: 22px;
     }
 
-    body.blush-day-mode .moon-badge {
-      background: rgba(33, 6, 53, 0.08);
-      border-color: #420D4B;
-      color: #210635;
-    }
-
     .hero-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.5rem, 5.5vw, 4.3rem);
       font-weight: 700;
-      color: #F5D5E0;
+      color: var(--text-white);
       line-height: 1.15;
       margin-bottom: 18px;
-      text-shadow: 0 8px 30px rgba(33, 6, 53, 0.45);
-    }
-
-    body.blush-day-mode .hero-title {
-      color: #210635;
-      text-shadow: none;
+      text-shadow: 0 10px 35px rgba(14, 8, 16, 0.85);
     }
 
     .hero-desc {
       font-size: 1.05rem;
-      color: #f3dce5;
+      color: var(--text-muted);
       line-height: 1.65;
       max-width: 620px;
       margin: 0 auto 34px;
-    }
-
-    body.blush-day-mode .hero-desc {
-      color: #420D4B;
     }
 
     .hero-btns {
@@ -232,39 +196,39 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #F5D5E0, #e6b8c9);
-      color: #210635;
+      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
+      color: var(--text-white);
       padding: 14px 32px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.92rem;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(33, 6, 53, 0.35);
-      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 10px 28px rgba(14, 8, 16, 0.65);
+      transition: transform 0.25s, background 0.25s;
     }
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 34px rgba(245, 213, 224, 0.35);
+      background: var(--starlight-violet);
     }
 
     .btn-secondary {
-      background: rgba(66, 13, 75, 0.55);
-      color: #F5D5E0;
+      background: rgba(14, 8, 16, 0.65);
+      color: var(--text-white);
       padding: 14px 32px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      border: 1.5px solid rgba(245, 213, 224, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       cursor: pointer;
       transition: all 0.25s;
     }
 
     .btn-secondary:hover {
-      background: #7B337E;
+      background: var(--twilight-purple);
     }
 
     .slider-btn {
@@ -274,9 +238,9 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: rgba(33, 6, 53, 0.55);
-      color: #F5D5E0;
-      border: 1px solid rgba(245, 213, 224, 0.35);
+      background: rgba(14, 8, 16, 0.75);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 1.25rem;
       cursor: pointer;
       display: flex;
@@ -286,7 +250,7 @@
     }
 
     .slider-btn:hover {
-      background: #7B337E;
+      background: var(--starlight-violet);
       transform: translateY(-50%) scale(1.08);
     }
 
@@ -304,7 +268,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(245, 213, 224, 0.35);
+      background: rgba(255, 255, 255, 0.28);
       cursor: pointer;
       transition: all 0.3s;
     }
@@ -312,10 +276,10 @@
     .dot.active {
       width: 28px;
       border-radius: 10px;
-      background: #F5D5E0;
+      background: var(--text-white);
     }
 
-    /* Main Container */
+    /* Main Sections */
     .section {
       position: relative;
       z-index: 1;
@@ -332,12 +296,12 @@
     .sec-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2rem, 4vw, 2.9rem);
-      color: var(--text-primary);
+      color: var(--text-white);
       margin-bottom: 10px;
     }
 
     .sec-sub {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.98rem;
     }
 
@@ -360,9 +324,9 @@
     .filter-pill {
       padding: 9px 20px;
       border-radius: 50px;
-      border: 1px solid var(--border-glow);
-      background: var(--bg-surface);
-      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      background: var(--midnight-violet);
+      color: var(--text-white);
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
@@ -370,24 +334,23 @@
     }
 
     .filter-pill.active, .filter-pill:hover {
-      background: linear-gradient(135deg, #7B337E, #6667AB);
-      color: #F5D5E0;
-      border-color: #F5D5E0;
+      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
+      border-color: var(--text-white);
     }
 
     .search-box {
       padding: 10px 18px;
       border-radius: 50px;
-      border: 1px solid var(--border-glow);
-      background: var(--bg-surface);
-      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      background: var(--midnight-violet);
+      color: var(--text-white);
       min-width: 240px;
       outline: none;
       font-size: 0.9rem;
     }
 
     .search-box::placeholder {
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     /* Cards Grid */
@@ -397,26 +360,26 @@
       gap: 26px;
     }
 
-    .moon-card {
-      background: var(--bg-surface);
+    .dark-card {
+      background: rgba(39, 28, 54, 0.82);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glow);
+      border: 1px solid var(--border-subtle);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-deep);
       transition: transform 0.3s ease, border-color 0.3s ease;
       display: flex;
       flex-direction: column;
     }
 
-    .moon-card:hover {
+    .dark-card:hover {
       transform: translateY(-7px);
-      border-color: #F5D5E0;
+      border-color: rgba(255, 255, 255, 0.55);
     }
 
     .card-top {
       height: 155px;
-      background: linear-gradient(135deg, #420D4B, #7B337E, #6667AB);
+      background: linear-gradient(135deg, var(--obsidian), var(--twilight-purple), var(--starlight-violet));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -424,10 +387,11 @@
       font-family: 'Cinzel', serif;
       font-size: 1.35rem;
       font-weight: 700;
-      color: #F5D5E0;
+      color: var(--text-white);
       letter-spacing: 1.5px;
       text-align: center;
       padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .fav-heart {
@@ -437,9 +401,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(33, 6, 53, 0.65);
-      border: 1px solid rgba(245, 213, 224, 0.4);
-      color: #F5D5E0;
+      background: rgba(14, 8, 16, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--text-white);
       font-size: 1.1rem;
       cursor: pointer;
       display: flex;
@@ -449,8 +413,8 @@
     }
 
     .fav-heart.saved {
-      background: #F5D5E0;
-      color: #210635;
+      background: var(--starlight-violet);
+      border-color: var(--text-white);
     }
 
     .card-content {
@@ -465,24 +429,21 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: #a9aae2;
+      color: var(--text-muted);
       font-weight: 700;
       margin-bottom: 8px;
-    }
-
-    body.blush-day-mode .card-cat {
-      color: #6667AB;
     }
 
     .card-content h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.35rem;
+      color: var(--text-white);
       margin-bottom: 10px;
     }
 
     .card-content p {
       font-size: 0.9rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       line-height: 1.6;
       margin-bottom: 20px;
     }
@@ -492,34 +453,30 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 14px;
-      border-top: 1px solid var(--border-glow);
+      border-top: 1px solid var(--border-subtle);
     }
 
     .badge-mini {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #F5D5E0;
-      background: rgba(123, 51, 126, 0.45);
+      color: var(--text-white);
+      background: var(--twilight-purple);
+      border: 1px solid var(--border-subtle);
       padding: 4px 12px;
       border-radius: 50px;
-    }
-
-    body.blush-day-mode .badge-mini {
-      color: #210635;
-      background: #F5D5E0;
     }
 
     .view-btn {
       background: none;
       border: none;
-      color: var(--text-primary);
+      color: var(--text-white);
       font-weight: 700;
       font-size: 0.85rem;
       text-decoration: underline;
       cursor: pointer;
     }
 
-    /* Interactive CI/CD Pipeline Live Simulator + Daily Moon Oracle */
+    /* Interactive Lab Widgets */
     .dual-widgets {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -527,22 +484,23 @@
     }
 
     .widget-box {
-      background: var(--bg-surface);
+      background: rgba(39, 28, 54, 0.85);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glow);
+      border: 1px solid var(--border-subtle);
       border-radius: 24px;
       padding: 32px;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-deep);
     }
 
     .widget-box h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.6rem;
+      color: var(--text-white);
       margin-bottom: 10px;
     }
 
     .widget-box p {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.92rem;
       margin-bottom: 22px;
       line-height: 1.55;
@@ -560,43 +518,44 @@
       text-align: center;
       padding: 14px 8px;
       border-radius: 14px;
-      background: rgba(33, 6, 53, 0.55);
-      border: 1px solid var(--border-glow);
+      background: var(--obsidian);
+      border: 1px solid var(--border-subtle);
       font-size: 0.78rem;
       font-weight: 700;
-      color: #F5D5E0;
+      color: var(--text-white);
       transition: all 0.35s ease;
     }
 
     .step-node.active-step {
-      background: linear-gradient(135deg, #7B337E, #6667AB);
-      border-color: #F5D5E0;
+      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
+      border-color: var(--text-white);
       transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(102, 103, 171, 0.45);
+      box-shadow: 0 8px 24px rgba(107, 78, 144, 0.55);
     }
 
     .oracle-card {
-      background: linear-gradient(135deg, rgba(123, 51, 126, 0.35), rgba(102, 103, 171, 0.35));
-      border: 1px solid var(--border-glow);
+      background: rgba(14, 8, 16, 0.75);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 20px;
       font-style: italic;
       font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
+      color: var(--text-white);
       line-height: 1.55;
     }
 
-    /* Leave a Note Guestbook Section */
+    /* Leave a Note Guestbook */
     .guestbook-panel {
       max-width: 840px;
       margin: 0 auto;
-      background: var(--bg-surface);
+      background: rgba(39, 28, 54, 0.85);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glow);
+      border: 1px solid var(--border-subtle);
       border-radius: 26px;
       padding: 38px;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-deep);
     }
 
     .form-row {
@@ -612,19 +571,17 @@
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
-      border: 1px solid var(--border-glow);
-      background: rgba(33, 6, 53, 0.45);
-      color: #F5D5E0;
+      border: 1px solid var(--border-subtle);
+      background: var(--obsidian);
+      color: var(--text-white);
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
     }
 
-    body.blush-day-mode .guestbook-panel input,
-    body.blush-day-mode .guestbook-panel select,
-    body.blush-day-mode .guestbook-panel textarea {
-      background: #ffffff;
-      color: #210635;
+    .guestbook-panel input::placeholder,
+    .guestbook-panel textarea::placeholder {
+      color: var(--text-muted);
     }
 
     .guestbook-panel textarea {
@@ -649,9 +606,9 @@
     }
 
     .note-entry {
-      background: rgba(33, 6, 53, 0.52);
-      border: 1px solid var(--border-glow);
-      border-left: 4px solid #6667AB;
+      background: rgba(14, 8, 16, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--starlight-violet);
       border-radius: 14px;
       padding: 16px 20px;
       display: flex;
@@ -661,30 +618,24 @@
       animation: fadeUp 0.35s ease;
     }
 
-    body.blush-day-mode .note-entry {
-      background: rgba(245, 213, 224, 0.45);
-    }
-
     .note-author {
       font-size: 0.8rem;
       font-weight: 700;
-      color: #a9aae2;
+      color: var(--text-white);
       margin-bottom: 5px;
-    }
-
-    body.blush-day-mode .note-author {
-      color: #7B337E;
+      opacity: 0.9;
     }
 
     .note-msg {
       font-size: 0.94rem;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
     .like-pill {
-      background: rgba(123, 51, 126, 0.4);
-      border: 1px solid var(--border-glow);
-      color: #F5D5E0;
+      background: var(--twilight-purple);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
       padding: 6px 13px;
       border-radius: 50px;
       font-size: 0.8rem;
@@ -699,14 +650,14 @@
       bottom: 24px;
       right: 24px;
       z-index: 200;
-      background: linear-gradient(135deg, #7B337E, #6667AB);
-      color: #F5D5E0;
-      border: 1.5px solid #F5D5E0;
+      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 14px 26px;
       border-radius: 50px;
       font-weight: 700;
       font-size: 0.9rem;
-      box-shadow: 0 12px 30px rgba(33, 6, 53, 0.55);
+      box-shadow: 0 12px 30px rgba(14, 8, 16, 0.85);
       cursor: pointer;
       transition: transform 0.25s;
     }
@@ -720,11 +671,11 @@
       bottom: 84px;
       right: 24px;
       width: 330px;
-      background: #210635;
-      color: #F5D5E0;
-      border: 1.5px solid #6667AB;
+      background: var(--obsidian);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(10, 2, 18, 0.7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       z-index: 200;
       display: none;
       overflow: hidden;
@@ -736,17 +687,19 @@
     }
 
     .ai-head {
-      background: linear-gradient(90deg, #420D4B, #7B337E);
+      background: linear-gradient(90deg, var(--midnight-violet), var(--nebula-purple));
       padding: 14px 18px;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .ai-content {
       padding: 18px;
       font-size: 0.88rem;
+      color: var(--text-muted);
       line-height: 1.55;
     }
 
@@ -758,21 +711,21 @@
     }
 
     .prompt-btn {
-      background: #420D4B;
-      color: #F5D5E0;
-      border: 1px solid #6667AB;
+      background: var(--midnight-violet);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
       padding: 6px 12px;
       border-radius: 50px;
       font-size: 0.78rem;
       cursor: pointer;
     }
 
-    /* Modals & Drawers */
+    /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(18, 3, 29, 0.68);
-      backdrop-filter: blur(5px);
+      background: rgba(14, 8, 16, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       justify-content: center;
       align-items: center;
@@ -785,15 +738,15 @@
     }
 
     .dialog-box {
-      background: #420D4B;
-      color: #F5D5E0;
+      background: var(--midnight-violet);
+      color: var(--text-white);
       max-width: 450px;
       width: 100%;
       padding: 34px;
       border-radius: 24px;
-      border: 1.5px solid #F5D5E0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-deep);
     }
 
     .dialog-box h3 {
@@ -805,7 +758,7 @@
     .dialog-box p {
       font-size: 0.94rem;
       line-height: 1.6;
-      color: #ebd0dc;
+      color: var(--text-muted);
       margin-bottom: 24px;
     }
 
@@ -814,14 +767,15 @@
       z-index: 1;
       text-align: center;
       padding: 38px 20px;
-      border-top: 1px solid var(--border-glow);
+      background: var(--obsidian);
+      border-top: 1px solid var(--border-subtle);
       font-size: 0.85rem;
       letter-spacing: 1.5px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     footer strong {
-      color: var(--text-primary);
+      color: var(--text-white);
     }
 
     @media (max-width: 760px) {
@@ -837,7 +791,7 @@
 
   <canvas id="star-canvas"></canvas>
 
-  <div class="moon-ticker">Moonlight Edition • Sidra's Cloud &amp; Aesthetic Sanctuary • CI/CD Live</div>
+  <div class="nebula-ticker">Starry Midnight Edition • Sidra's Cloud &amp; Creative Sanctuary • CI/CD Live</div>
 
   <header>
     <a href="#home" class="logo">&#9790; SIDRA</a>
@@ -848,20 +802,19 @@
     </nav>
     <div class="nav-controls">
       <button class="icon-pill" id="audioBtn" onclick="toggleAudio()">&#9835; Lunar Audio</button>
-      <button class="icon-pill" id="themeBtn" onclick="toggleMoonMode()">&#9788; Blush Mode</button>
       <button class="icon-pill" onclick="openSavedModal()">&#9829; Saved (<span id="favCount">0</span>)</button>
     </div>
   </header>
 
   <!-- Hero Carousel -->
   <section id="home" class="hero">
-    <button class="slider-btn prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="slider-btn prev-btn" onclick="moveSlide(-1)" aria-label="Previous">&#10094;</button>
 
     <div class="slide active">
-      <div class="moon-badge">Celestial Moon Palette • #F5D5E0 • #6667AB • #7B337E</div>
-      <h1 class="hero-title">Where Moonlit Elegance Meets Cloud Automation</h1>
+      <div class="nebula-badge">Starry Forest Palette • Obsidian &amp; Deep Violet</div>
+      <h1 class="hero-title">Where Midnight Stars Meet Cloud Automation</h1>
       <p class="hero-desc">
-        Step into Sidra's velvet twilight sanctuary — blending soft lunar aesthetics, interactive tools, and an end-to-end automated Jenkins &amp; Docker pipeline.
+        Step into Sidra's dark twilight sanctuary — crafted with obsidian shadows, deep nebula purples, interactive tools, and an automated Jenkins &amp; Docker pipeline.
       </p>
       <div class="hero-btns">
         <a href="#collections" class="btn-primary">Explore Sanctuary</a>
@@ -870,7 +823,7 @@
     </div>
 
     <div class="slide">
-      <div class="moon-badge">Zero-Touch DevOps Architecture</div>
+      <div class="nebula-badge">Zero-Touch DevOps Architecture</div>
       <h1 class="hero-title">From GitHub Commit to Live Docker Container</h1>
       <p class="hero-desc">
         Every update pushed to GitHub automatically runs SonarQube code quality inspection and deploys live on AWS EC2 Port 80.
@@ -882,18 +835,18 @@
     </div>
 
     <div class="slide">
-      <div class="moon-badge">Interactive Community Wall</div>
-      <h1 class="hero-title">Leave Your Mark Under the Velvet Sky</h1>
+      <div class="nebula-badge">Interactive Community Wall</div>
+      <h1 class="hero-title">Leave Your Mark Under the Starlit Sky</h1>
       <p class="hero-desc">
-        Sign the persistent guestbook, draw a daily moon affirmation, or chat with Luna AI in the corner.
+        Sign the persistent guestbook, draw a daily midnight affirmation, or chat with Luna AI in the corner.
       </p>
       <div class="hero-btns">
         <a href="#leave-note" class="btn-primary">Sign Guestbook</a>
-        <a href="#interactive-lab" class="btn-secondary">Moon Oracle</a>
+        <a href="#interactive-lab" class="btn-secondary">Night Oracle</a>
       </div>
     </div>
 
-    <button class="slider-btn next-btn" onclick="moveSlide(1)">&#10095;</button>
+    <button class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="Next">&#10095;</button>
 
     <div class="dots">
       <span class="dot active" onclick="setSlide(0)"></span>
@@ -905,57 +858,57 @@
   <!-- Searchable & Filterable Showcase -->
   <section id="collections" class="section">
     <div class="sec-head">
-      <h2 class="sec-title">Curated Moonlit Modules</h2>
-      <p class="sec-sub">Search, filter, or heart your favorite aesthetic &amp; cloud creations</p>
+      <h2 class="sec-title">Curated Midnight Modules</h2>
+      <p class="sec-sub">Search, filter, or heart your favorite dark aesthetic &amp; cloud creations</p>
     </div>
 
     <div class="toolbar">
       <div class="filter-group">
         <button class="filter-pill active" onclick="filterCards('all', this)">All Creations</button>
-        <button class="filter-pill" onclick="filterCards('aesthetic', this)">Lunar Aesthetic</button>
+        <button class="filter-pill" onclick="filterCards('aesthetic', this)">Starlight Studio</button>
         <button class="filter-pill" onclick="filterCards('devops', this)">CI/CD &amp; Cloud</button>
       </div>
       <input type="text" class="search-box" id="searchInput" onkeyup="searchCards()" placeholder="Search modules..." />
     </div>
 
     <div class="grid" id="cardsGrid">
-      <div class="moon-card" data-cat="aesthetic" data-title="Velvet Eclipse Elixir">
+      <div class="dark-card" data-cat="aesthetic" data-title="Obsidian Pine Elixir">
         <div class="card-top">
-          Velvet Eclipse
-          <button class="fav-heart" onclick="toggleSave(this, 'Velvet Eclipse Elixir')">&#9825;</button>
+          Obsidian Night
+          <button class="fav-heart" onclick="toggleSave(this, 'Obsidian Pine Elixir')">&#9825;</button>
         </div>
         <div class="card-content">
           <div>
-            <div class="card-cat">Lunar Aesthetic</div>
-            <h3>Velvet Eclipse Elixir</h3>
-            <p>A soothing lavender-blush night ritual crafted for luminous glass skin and calm twilight vibes.</p>
+            <div class="card-cat">Starlight Studio</div>
+            <h3>Obsidian Pine Elixir</h3>
+            <p>A calming midnight ritual inspired by quiet forest silhouettes beneath a glowing purple galaxy.</p>
           </div>
           <div class="card-bottom">
-            <span class="badge-mini">#F5D5E0 Glow</span>
-            <button class="view-btn" onclick="openInfo('Velvet Eclipse Elixir', 'Inspired by soft moonlight on midnight velvet, combining calming botanical extracts with luminous hydration.')">Quick View</button>
+            <span class="badge-mini">#0E0810 Dark</span>
+            <button class="view-btn" onclick="openInfo('Obsidian Pine Elixir', 'Crafted around deep obsidian shadows and tranquil twilight vibes for peaceful late-night focus.')">Quick View</button>
           </div>
         </div>
       </div>
 
-      <div class="moon-card" data-cat="aesthetic" data-title="Orchid Nebula Palette">
+      <div class="dark-card" data-cat="aesthetic" data-title="Nebula Violet Palette">
         <div class="card-top">
-          Orchid Nebula
-          <button class="fav-heart" onclick="toggleSave(this, 'Orchid Nebula Palette')">&#9825;</button>
+          Nebula Violet
+          <button class="fav-heart" onclick="toggleSave(this, 'Nebula Violet Palette')">&#9825;</button>
         </div>
         <div class="card-content">
           <div>
-            <div class="card-cat">Lunar Aesthetic</div>
-            <h3>Orchid Nebula Palette</h3>
-            <p>Silky plum, periwinkle indigo, and shimmering rose-pearl pigments blended for celestial glam.</p>
+            <div class="card-cat">Starlight Studio</div>
+            <h3>Nebula Violet Palette</h3>
+            <p>Rich twilight indigo, cosmic plum, and starlight violet hues blended into an ultra-dark interface.</p>
           </div>
           <div class="card-bottom">
-            <span class="badge-mini">#7B337E Luxe</span>
-            <button class="view-btn" onclick="openInfo('Orchid Nebula Palette', 'Features five harmonious shades ranging from soft Moon Blush (#F5D5E0) to Midnight Plum (#210635).')">Quick View</button>
+            <span class="badge-mini">#6B4E90 Glow</span>
+            <button class="view-btn" onclick="openInfo('Nebula Violet Palette', 'Combines all five dark shades from your starry night forest reference with crisp white typography.')">Quick View</button>
           </div>
         </div>
       </div>
 
-      <div class="moon-card" data-cat="devops" data-title="Jenkins CI Orchestrator">
+      <div class="dark-card" data-cat="devops" data-title="Jenkins CI Orchestrator">
         <div class="card-top">
           Jenkins CI
           <button class="fav-heart" onclick="toggleSave(this, 'Jenkins CI Orchestrator')">&#9825;</button>
@@ -968,12 +921,12 @@
           </div>
           <div class="card-bottom">
             <span class="badge-mini">Build Passed</span>
-            <button class="view-btn" onclick="openInfo('Jenkins CI Orchestrator', 'Connects GitHub repository webhooks with automated SonarQube analysis and SSH artifact deployment.')">Inspect Node</button>
+            <button class="view-btn" onclick="openInfo('Jenkins CI Orchestrator', 'Connects GitHub repository updates with automated SonarQube analysis and SSH deployment.')">Inspect Node</button>
           </div>
         </div>
       </div>
 
-      <div class="moon-card" data-cat="devops" data-title="Docker EC2 Cloud Host">
+      <div class="dark-card" data-cat="devops" data-title="Docker EC2 Cloud Host">
         <div class="card-top">
           Docker Cloud
           <button class="fav-heart" onclick="toggleSave(this, 'Docker EC2 Cloud Host')">&#9825;</button>
@@ -982,7 +935,7 @@
           <div>
             <div class="card-cat">CI/CD &amp; Cloud</div>
             <h3>Docker EC2 Cloud Host</h3>
-            <p>Containerized Nginx web server deployed live on AWS EC2 Port 80 for fast global delivery.</p>
+            <p>Containerized web server deployed live on AWS EC2 Port 80 for instant global delivery.</p>
           </div>
           <div class="card-bottom">
             <span class="badge-mini">Port 80 Live</span>
@@ -993,11 +946,11 @@
     </div>
   </section>
 
-  <!-- Interactive Live Lab: CI/CD Simulator + Daily Moon Oracle -->
+  <!-- Interactive Live Lab -->
   <section id="interactive-lab" class="section">
     <div class="sec-head">
-      <h2 class="sec-title">Interactive Moonlit Lab</h2>
-      <p class="sec-sub">Test the automated deployment flow or draw your daily lunar affirmation</p>
+      <h2 class="sec-title">Interactive Midnight Lab</h2>
+      <p class="sec-sub">Test the automated deployment flow or draw your daily starlight affirmation</p>
     </div>
 
     <div class="dual-widgets">
@@ -1014,10 +967,10 @@
       </div>
 
       <div class="widget-box">
-        <h3>Daily Moon Oracle</h3>
-        <p>Tap the crystal button to reveal a celestial message &amp; lucky Moon palette shade for today.</p>
+        <h3>Midnight Star Oracle</h3>
+        <p>Tap below to reveal a cosmic message &amp; dark nebula shade for tonight.</p>
         <div class="oracle-card" id="oracleText">
-          "Under the midnight plum sky, your creativity shines brightest when elegance meets technology." — Shade: #F5D5E0
+          "Beneath a canopy of purple stars, quiet focus turns bold ideas into unstoppable reality." — Shade: #6B4E90
         </div>
         <button class="btn-primary" onclick="newOracle()">Draw New Affirmation</button>
       </div>
@@ -1028,17 +981,17 @@
   <section id="leave-note" class="section">
     <div class="sec-head">
       <h2 class="sec-title">Leave a Note</h2>
-      <p class="sec-sub">Write a message on Sidra's Moonlit Wall — saved automatically in your browser</p>
+      <p class="sec-sub">Write a message on Sidra's Starlit Wall — saved automatically in your browser</p>
     </div>
 
     <div class="guestbook-panel">
       <div class="form-row">
         <input type="text" id="guestName" placeholder="Your Name (e.g., Hina)" />
         <select id="guestMood">
-          <option value="Moonlit Magic">Mood: Moonlit Magic</option>
-          <option value="Obsessed with Palette">Mood: Obsessed with Palette</option>
+          <option value="Starlight Magic">Mood: Starlight Magic</option>
+          <option value="Love the Dark Theme">Mood: Love the Dark Theme</option>
           <option value="DevOps Queen">Mood: DevOps Queen</option>
-          <option value="Velvet Vibes">Mood: Velvet Vibes</option>
+          <option value="Midnight Nebula">Mood: Midnight Nebula</option>
         </select>
       </div>
       <textarea id="guestMsg" placeholder="Leave a lovely note or feedback here..."></textarea>
@@ -1053,7 +1006,7 @@
   </section>
 
   <footer>
-    CRAFTED IN MOONLIGHT BY <strong>SIDRA</strong> • GITHUB • JENKINS • SONARQUBE • DOCKER
+    CRAFTED UNDER THE STARS BY <strong>SIDRA</strong> • GITHUB • JENKINS • SONARQUBE • DOCKER
   </footer>
 
   <!-- Floating Ask Luna AI -->
@@ -1061,20 +1014,20 @@
 
   <div class="ai-window" id="lunaBox">
     <div class="ai-head">
-      <span>Luna Celestial Concierge</span>
+      <span>Luna Night Concierge</span>
       <span style="cursor:pointer;" onclick="toggleLuna()">&#10005;</span>
     </div>
     <div class="ai-content" id="lunaReply">
-      Welcome to Sidra's Moonlit Sanctuary! Ask me anything about this site:
+      Welcome to Sidra's Starry Sanctuary! Ask me anything about this site:
       <div class="ai-prompts">
-        <button class="prompt-btn" onclick="lunaAsk('colors')">Moon Colors</button>
+        <button class="prompt-btn" onclick="lunaAsk('colors')">Night Colors</button>
         <button class="prompt-btn" onclick="lunaAsk('cicd')">CI/CD Setup</button>
         <button class="prompt-btn" onclick="lunaAsk('audio')">Lunar Audio</button>
       </div>
     </div>
   </div>
 
-  <!-- Quick Info & Saved Favorites Modal -->
+  <!-- Info & Saved Favorites Modal -->
   <div class="overlay" id="infoOverlay" onclick="closeInfo()">
     <div class="dialog-box" onclick="event.stopPropagation()">
       <h3 id="dialogTitle">Title</h3>
@@ -1092,12 +1045,12 @@
     function initStars() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 85 }, () => ({
+      stars = Array.from({ length: 110 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.5,
+        r: Math.random() * 2 + 0.4,
         alpha: Math.random(),
-        speed: (Math.random() * 0.015) + 0.004
+        speed: (Math.random() * 0.014) + 0.004
       }));
     }
     window.addEventListener('resize', initStars);
@@ -1105,13 +1058,10 @@
 
     function drawStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const isDay = document.body.classList.contains('blush-day-mode');
       stars.forEach(s => {
         s.alpha += s.speed;
         if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
-        ctx.fillStyle = isDay
-          ? `rgba(123, 51, 126, ${s.alpha * 0.45})`
-          : `rgba(245, 213, 224, ${s.alpha * 0.85})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * 0.85})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -1139,16 +1089,7 @@
 
     setInterval(() => moveSlide(1), 7000);
 
-    // 3. Theme Switcher (Midnight Eclipse <-> Blush Day Mode)
-    function toggleMoonMode() {
-      document.body.classList.toggle('blush-day-mode');
-      const btn = document.getElementById('themeBtn');
-      btn.innerHTML = document.body.classList.contains('blush-day-mode')
-        ? '&#9790; Eclipse Mode'
-        : '&#9788; Blush Mode';
-    }
-
-    // 4. Ambient Lunar Audio Synthesizer (Web Audio API)
+    // 3. Ambient Lunar Audio Synthesizer
     let audioCtx = null;
     let isPlaying = false;
     let oscNodes = [];
@@ -1157,7 +1098,7 @@
       const btn = document.getElementById('audioBtn');
       if (!isPlaying) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const freqs = [220, 277.18, 329.63, 415.30]; // Dreamy A major 7th ambient pad
+        const freqs = [196.00, 246.94, 293.66, 369.99];
         freqs.forEach(f => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1180,20 +1121,20 @@
       }
     }
 
-    // 5. Filter, Search & Saved Favorites
+    // 4. Filter, Search & Saved Favorites
     let savedList = [];
 
     function filterCards(cat, btn) {
       document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.moon-card').forEach(card => {
+      document.querySelectorAll('.dark-card').forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
       });
     }
 
     function searchCards() {
       const q = document.getElementById('searchInput').value.toLowerCase();
-      document.querySelectorAll('.moon-card').forEach(card => {
+      document.querySelectorAll('.dark-card').forEach(card => {
         const title = card.dataset.title.toLowerCase();
         card.style.display = title.includes(q) ? 'flex' : 'none';
       });
@@ -1215,10 +1156,10 @@
       const msg = savedList.length
         ? 'Your Saved Favorites: ' + savedList.join(' • ')
         : 'You have not saved any items yet. Tap the heart icon on any card to add it here!';
-      openInfo('Saved Moonlit Favorites', msg);
+      openInfo('Saved Starlit Favorites', msg);
     }
 
-    // 6. CI/CD Pipeline Live Simulator
+    // 5. CI/CD Pipeline Live Simulator
     function runPipelineSim() {
       const btn = document.getElementById('simBtn');
       btn.disabled = true;
@@ -1237,27 +1178,26 @@
       }, 650);
     }
 
-    // 7. Daily Moon Oracle
+    // 6. Midnight Star Oracle
     const oracles = [
-      '"Under the midnight plum sky, your creativity shines brightest when elegance meets technology." — Shade: #F5D5E0',
-      '"Like a seamless deployment, every small step you take today aligns into effortless magic." — Shade: #6667AB',
-      '"Softness is your superpower; let your ideas bloom in royal orchid and twilight grace." — Shade: #7B337E',
-      '"Stay bold like deep velvet plum and radiant like the crescent moon." — Shade: #420D4B'
+      '"Beneath a canopy of purple stars, quiet focus turns bold ideas into unstoppable reality." — Shade: #6B4E90',
+      '"Like a seamless deployment, every small step you take tonight aligns into effortless magic." — Shade: #4E376E',
+      '"In the stillness of obsidian midnight, your brightest breakthroughs are born." — Shade: #3A2952',
+      '"Stay grounded like tall forest pines and luminous like the Milky Way." — Shade: #271C36'
     ];
 
     function newOracle() {
       const box = document.getElementById('oracleText');
-      const random = oracles[Math.floor(Math.random() * oracles.length)];
-      box.textContent = random;
+      box.textContent = oracles[Math.floor(Math.random() * oracles.length)];
     }
 
-    // 8. Persistent Leave a Note Guestbook
+    // 7. Persistent Leave a Note Guestbook
     const initialNotes = [
-      { name: 'Sidra', mood: 'DevOps Queen', text: 'Deployed automatically using GitHub, Jenkins, SonarQube & Docker with the Moon palette!', likes: 7 },
-      { name: 'Luna Visitor', mood: 'Obsessed with Palette', text: 'The #F5D5E0 blush and #210635 midnight purple combination looks dreamy!', likes: 4 }
+      { name: 'Sidra', mood: 'DevOps Queen', text: 'Deployed automatically using GitHub, Jenkins, SonarQube & Docker in full starry dark mode!', likes: 8 },
+      { name: 'Night Visitor', mood: 'Love the Dark Theme', text: 'The obsidian black and deep purple starry forest theme with white text looks super sleek!', likes: 5 }
     ];
 
-    let guestNotes = JSON.parse(localStorage.getItem('sidra_moon_notes')) || initialNotes;
+    let guestNotes = JSON.parse(localStorage.getItem('sidra_starry_notes')) || initialNotes;
 
     function renderGuestNotes() {
       const feed = document.getElementById('notesFeed');
@@ -1287,7 +1227,7 @@
       if (!text) return;
 
       guestNotes.unshift({ name, mood: moodEl.value, text, likes: 1 });
-      localStorage.setItem('sidra_moon_notes', JSON.stringify(guestNotes));
+      localStorage.setItem('sidra_starry_notes', JSON.stringify(guestNotes));
       nameEl.value = '';
       msgEl.value = '';
       renderGuestNotes();
@@ -1295,7 +1235,7 @@
 
     function heartNote(idx) {
       guestNotes[idx].likes += 1;
-      localStorage.setItem('sidra_moon_notes', JSON.stringify(guestNotes));
+      localStorage.setItem('sidra_starry_notes', JSON.stringify(guestNotes));
       renderGuestNotes();
     }
 
@@ -1305,7 +1245,7 @@
 
     renderGuestNotes();
 
-    // 9. Modals & Luna AI
+    // 8. Modals & Luna AI
     function openInfo(title, body) {
       document.getElementById('dialogTitle').textContent = title;
       document.getElementById('dialogBody').textContent = body;
@@ -1323,10 +1263,10 @@
     function lunaAsk(topic) {
       const reply = document.getElementById('lunaReply');
       let ans = '';
-      if (topic === 'colors') ans = 'Styled with your exact Moon Palette: #F5D5E0 (Blush), #6667AB (Indigo), #7B337E (Orchid), #420D4B (Plum), and #210635 (Midnight)!';
-      if (topic === 'cicd') ans = 'This site is automated end-to-end: GitHub pushes trigger Jenkins builds, SonarQube code scans, and live Docker deployment on AWS EC2.';
-      if (topic === 'audio') ans = 'Tap "Lunar Audio" in the top bar to play a soothing synthesized ambient chord right in your browser!';
-      reply.innerHTML = `${ans}<div class="ai-prompts"><button class="prompt-btn" onclick="lunaAsk('colors')">Moon Colors</button><button class="prompt-btn" onclick="lunaAsk('cicd')">CI/CD Setup</button></div>`;
+      if (topic === 'colors') ans = 'Styled exclusively in your dark starry palette: #0E0810, #271C36, #3A2952, #4E376E, and #6B4E90 with crisp #FFFFFF text!';
+      if (topic === 'cicd') ans = 'Automated end-to-end: GitHub pushes trigger Jenkins builds, SonarQube code scans, and live Docker deployment on AWS EC2.';
+      if (topic === 'audio') ans = 'Tap "Lunar Audio" in the top bar to play a soothing dark ambient synth chord in your browser!';
+      reply.innerHTML = `${ans}<div class="ai-prompts"><button class="prompt-btn" onclick="lunaAsk('colors')">Night Colors</button><button class="prompt-btn" onclick="lunaAsk('cicd')">CI/CD Setup</button></div>`;
     }
   </script>
 </body>
