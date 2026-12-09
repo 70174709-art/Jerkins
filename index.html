@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIDRA | Editorial Cloud & DevOps Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>SIDRA | Matcha & Terracotta DevOps Press</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pearl: #F8FAFC;
-      --ink-navy: #0F172A;
-      --ink-muted: #475569;
-      --cobalt: #2563EB;
-      --cobalt-soft: #EFF6FF;
-      --coral: #F43F5E;
-      --coral-soft: #FFF1F2;
+      --paper: #F7F3EB;
+      --paper-dark: #EDE6D6;
+      --ink: #1E1E1C;
+      --matcha: #2D4A3E;
+      --matcha-light: #D8E6DF;
+      --terracotta: #E05A47;
+      --mustard: #E9B44C;
       --white: #FFFFFF;
-      --border-crisp: #E2E8F0;
-      --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --shadow-brutal: 5px 5px 0px #1E1E1C;
+      --shadow-brutal-sm: 3px 3px 0px #1E1E1C;
     }
 
     * {
@@ -27,760 +27,711 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-pearl);
-      color: var(--ink-navy);
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(#cfc6b4 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
       overflow-x: hidden;
     }
 
-    /* Sticky Editorial Header */
+    /* Top Retro Press Strip */
+    .press-strip {
+      background: var(--matcha);
+      color: var(--paper);
+      padding: 9px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      text-align: center;
+      letter-spacing: 1.5px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    /* Navigation Bar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 250, 252, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-crisp);
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
       padding: 16px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .brand {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.75rem;
-      color: var(--ink-navy);
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--coral);
-      display: inline-block;
+    .logo-stamp {
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      transform: rotate(-3deg);
     }
 
-    .nav-menu {
+    .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
 
-    .nav-menu a {
+    .nav-links a {
       text-decoration: none;
-      color: var(--ink-muted);
-      font-weight: 600;
+      color: var(--ink);
+      font-weight: 700;
       font-size: 0.9rem;
-      transition: color 0.2s;
     }
 
-    .nav-menu a:hover {
-      color: var(--cobalt);
+    .nav-links a:hover {
+      color: var(--terracotta);
     }
 
-    .nav-cta {
-      background: var(--ink-navy);
-      color: var(--white) !important;
+    .brutal-btn {
+      background: var(--mustard);
+      color: var(--ink);
+      border: 2px solid var(--ink);
       padding: 10px 22px;
-      border-radius: 50px;
-      font-size: 0.85rem !important;
-      transition: background 0.2s, transform 0.2s !important;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-brutal-sm);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
 
-    .nav-cta:hover {
-      background: var(--cobalt);
-      transform: translateY(-1px);
+    .brutal-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-brutal);
     }
 
-    /* Split-Screen Hero */
-    .hero-split {
-      max-width: 1200px;
+    .brutal-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .btn-matcha {
+      background: var(--matcha);
+      color: var(--white);
+    }
+
+    /* Hero Section + Interactive Vinyl Player */
+    .hero-grid {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 75px 24px 65px;
+      padding: 70px 24px 60px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
       align-items: center;
     }
 
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      padding: 7px 16px;
+    .issue-tag {
+      display: inline-block;
+      background: var(--matcha-light);
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
       border-radius: 50px;
+      font-family: 'Space Mono', monospace;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.7rem, 5vw, 4.3rem);
+      line-height: 1.06;
       margin-bottom: 20px;
     }
 
-    .hero-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
-      line-height: 1.08;
-      color: var(--ink-navy);
-      margin-bottom: 20px;
-    }
-
-    .hero-title span {
-      color: var(--cobalt);
+    .hero-h1 em {
+      color: var(--terracotta);
       font-style: italic;
     }
 
-    .hero-lead {
-      font-size: 1.08rem;
-      color: var(--ink-muted);
+    .hero-copy {
+      font-size: 1.05rem;
       line-height: 1.65;
-      margin-bottom: 32px;
+      color: #3d3d38;
       max-width: 540px;
+      margin-bottom: 30px;
     }
 
-    .btn-group {
+    .hero-cta-group {
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    .btn-primary {
-      background: var(--cobalt);
-      color: var(--white);
-      padding: 14px 30px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: #1D4ED8;
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
+    /* Interactive Vinyl Record Card */
+    .vinyl-card {
       background: var(--white);
-      color: var(--ink-navy);
-      padding: 14px 28px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      border: 1.5px solid var(--border-crisp);
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow-brutal);
+      text-align: center;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--ink-navy);
-      transform: translateY(-2px);
-    }
-
-    /* 3D Interactive Tilt Card */
-    .tilt-stage {
-      perspective: 1000px;
-    }
-
-    .tilt-card {
-      background: linear-gradient(145deg, #0F172A, #1E293B);
-      color: var(--white);
-      border-radius: 28px;
-      padding: 36px;
-      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.22);
-      transition: transform 0.15s ease-out;
+    .disc {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--terracotta) 0 22%, var(--ink) 23% 26%, #2c2c29 27% 45%, var(--ink) 46% 48%, #2c2c29 49% 100%);
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
-      overflow: hidden;
     }
 
-    .tilt-card::after {
-      content: '';
-      position: absolute;
-      top: -40%;
-      right: -30%;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.35), transparent 70%);
-      pointer-events: none;
+    .disc.spinning {
+      animation: spinDisc 4s linear infinite;
     }
 
-    .card-chip {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      margin-bottom: 18px;
+    .disc-hole {
+      width: 18px;
+      height: 18px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
     }
 
-    .metric-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 24px;
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .metric-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 14px;
-      border-radius: 16px;
+    .eq-bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      height: 24px;
+      margin-bottom: 16px;
     }
 
-    .metric-val {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.65rem;
-      color: #FDA4AF;
+    .eq-bar {
+      width: 6px;
+      height: 6px;
+      background: var(--matcha);
+      border: 1px solid var(--ink);
+      transition: height 0.2s;
     }
 
-    /* Kinetic Marquee Ribbon */
-    .marquee-wrap {
-      background: var(--ink-navy);
-      color: var(--white);
-      padding: 14px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 1px solid var(--border-crisp);
-      border-bottom: 1px solid var(--border-crisp);
+    .spinning ~ .eq-bars .eq-bar {
+      animation: bounceBar 0.7s infinite alternate;
     }
 
-    .marquee-track {
-      display: inline-block;
-      animation: scrollText 22s linear infinite;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.25s; }
 
-    @keyframes scrollText {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    @keyframes bounceBar {
+      from { height: 6px; }
+      to { height: 24px; }
     }
 
     /* Main Container */
     .section {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 85px 24px;
-    }
-
-    .sec-header {
-      margin-bottom: 42px;
+      padding: 75px 24px;
     }
 
     .sec-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      color: var(--ink-navy);
-      margin-bottom: 8px;
-    }
-
-    .sec-sub {
-      color: var(--ink-muted);
-      font-size: 1rem;
-    }
-
-    /* Interactive Architecture Stepper */
-    .stepper-layout {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .step-tabs {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .step-btn {
-      text-align: left;
-      padding: 18px 22px;
-      background: var(--white);
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 18px;
-      cursor: pointer;
-      transition: all 0.22s;
-    }
-
-    .step-btn.active {
-      border-color: var(--cobalt);
-      background: var(--cobalt-soft);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
-    }
-
-    .step-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--coral);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .step-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--ink-navy);
-    }
-
-    .step-detail-card {
-      background: var(--white);
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 24px;
-      padding: 34px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .code-snippet {
-      background: #0F172A;
-      color: #E2E8F0;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
-      padding: 18px;
-      border-radius: 14px;
-      margin-top: 20px;
-      line-height: 1.6;
-      overflow-x: auto;
-    }
-
-    /* Interactive Cloud Throughput Estimator */
-    .calc-card {
-      background: var(--white);
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 26px;
-      padding: 38px;
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .slider-group {
-      margin-bottom: 22px;
-    }
-
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
       margin-bottom: 10px;
     }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--cobalt);
+    .sec-sub {
+      color: #4a4a44;
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* Tabbed Blueprint Box */
+    .blueprint-box {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow-brutal);
+    }
+
+    .tab-header {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--paper-dark);
+      padding-bottom: 16px;
+    }
+
+    .tab-pill {
+      padding: 8px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--paper);
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
-    .calc-result {
-      background: var(--coral-soft);
-      border: 1.5px solid #FECDD3;
-      border-radius: 20px;
-      padding: 28px;
-      text-align: center;
+    .tab-pill.active {
+      background: var(--matcha);
+      color: var(--white);
     }
 
-    .calc-big {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.8rem;
-      color: var(--coral);
-      margin: 8px 0;
+    .flow-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
     }
 
-    /* Polaroid Sticky Guestbook Wall */
-    .wall-composer {
+    .flow-step {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .flow-step h4 {
+      font-family: 'Space Mono', monospace;
+      color: var(--terracotta);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .code-view {
+      display: none;
+      background: var(--ink);
+      color: #E9B44C;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.86rem;
+      padding: 22px;
+      border-radius: 14px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    /* Interactive DevOps Trivia Quiz */
+    .quiz-card {
+      background: var(--matcha-light);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow-brutal);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .quiz-opt {
       background: var(--white);
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 24px;
-      padding: 30px;
-      margin-bottom: 34px;
-      box-shadow: var(--shadow-soft);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-brutal-sm);
+      transition: background 0.2s;
     }
 
-    .composer-row {
+    .quiz-opt:hover {
+      background: var(--mustard);
+    }
+
+    /* Stamp-Card Guestbook Wall */
+    .guestbook-wrap {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow-brutal);
+    }
+
+    .stamp-inputs {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
-    .composer-row input, .composer-row select {
+    .stamp-inputs input, .stamp-inputs select {
       flex: 1;
       min-width: 200px;
       padding: 13px 16px;
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--paper);
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
     }
 
-    .composer-row input:focus {
-      border-color: var(--cobalt);
-    }
-
-    .sticky-grid {
+    .stamps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
     }
 
-    .sticky-note {
-      padding: 24px;
-      border-radius: 20px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    .stamp-note {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-brutal-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 175px;
-      transition: transform 0.25s;
     }
 
-    .sticky-note:hover {
-      transform: translateY(-5px) rotate(-1deg);
-    }
-
-    .note-blue { background: #EFF6FF; }
-    .note-rose { background: #FFF1F2; }
-    .note-amber { background: #FFFBEB; }
-    .note-mint { background: #ECFDF5; }
-
-    .sticky-top {
+    .stamp-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      margin-bottom: 10px;
       font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
+      font-size: 0.88rem;
     }
 
-    .sticky-body {
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: var(--ink-navy);
-      margin-bottom: 16px;
-    }
-
-    .clap-btn {
-      align-self: flex-start;
-      background: var(--white);
-      border: 1px solid var(--border-crisp);
-      padding: 5px 12px;
+    .stamp-badge {
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 2px 9px;
+      border: 1.5px solid var(--ink);
       border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      font-size: 0.75rem;
     }
 
     footer {
       text-align: center;
-      padding: 40px 20px;
-      border-top: 1px solid var(--border-crisp);
-      color: var(--ink-muted);
-      font-size: 0.88rem;
+      padding: 36px 20px;
+      border-top: 2px solid var(--ink);
+      background: var(--paper-dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
     }
 
-    @media (max-width: 860px) {
-      .hero-split, .stepper-layout, .calc-card { grid-template-columns: 1fr; }
-      .nav-menu a:not(.nav-cta) { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.brutal-btn) { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <div class="press-strip">ISSUE NO. 04 • AUTOMATED CI/CD PRESS • GITHUB → JENKINS → SONARQUBE → DOCKER</div>
+
   <header>
-    <a href="#top" class="brand"><span class="brand-dot"></span> SIDRA STUDIO</a>
-    <nav class="nav-menu">
-      <a href="#architecture">Pipeline</a>
-      <a href="#estimator">Capacity Lab</a>
-      <a href="#pinboard" class="nav-cta">Pin a Note</a>
+    <a href="#top" class="logo">SIDRA <span class="logo-stamp">LIVE 2026</span></a>
+    <nav class="nav-links">
+      <a href="#blueprint">Blueprint</a>
+      <a href="#quiz">DevOps Quiz</a>
+      <a href="#guestbook" class="brutal-btn btn-terracotta">Stamp a Note</a>
     </nav>
   </header>
 
-  <!-- Split Hero with Interactive 3D Card -->
-  <section id="top" class="hero-split">
+  <!-- Hero + Interactive Vinyl Synth -->
+  <section id="top" class="hero-grid">
     <div>
-      <div class="kicker">Automated CI/CD • Jenkins • SonarQube • Docker</div>
-      <h1 class="hero-title">Crafting <span>Resilient</span> Cloud &amp; Web Systems.</h1>
-      <p class="hero-lead">
-        A modern editorial showcase engineered by Sidra. Every push to GitHub automatically passes static code analysis and deploys onto a live Docker container on AWS EC2.
+      <div class="issue-tag">MATCHA &amp; TERRACOTTA EDITION</div>
+      <h1 class="hero-h1">Tactile Web Craft Meets <em>Automated</em> Cloud Pipelines.</h1>
+      <p class="hero-copy">
+        Engineered by Sidra with zero-touch continuous deployment. Every GitHub push triggers automated SonarQube inspection and live Docker container updates on AWS EC2.
       </p>
-      <div class="btn-group">
-        <a href="#architecture" class="btn-primary">Explore Architecture</a>
-        <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="btn-ghost">View Source on GitHub</a>
+      <div class="hero-cta-group">
+        <a href="#blueprint" class="brutal-btn btn-matcha">Inspect Blueprint</a>
+        <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="brutal-btn">GitHub Source</a>
       </div>
     </div>
 
-    <div class="tilt-stage" onmousemove="tiltCard(event)" onmouseleave="resetTilt()">
-      <div class="tilt-card" id="heroCard">
-        <div class="card-chip">LIVE NODE // 16.178.124.124</div>
-        <h2 style="font-family:'DM Serif Display',serif; font-size:1.95rem; margin-bottom:10px;">Zero-Touch Deployment</h2>
-        <p style="color:#CBD5E1; font-size:0.92rem; line-height:1.6;">
-          Hover across this card to test 3D perspective tracking. Connected live to Jenkins build pipelines.
-        </p>
-        <div class="metric-row">
-          <div class="metric-box">
-            <div class="metric-val">100%</div>
-            <div style="font-size:0.78rem; color:#94A3B8;">SonarQube Gate</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">Port 80</div>
-            <div style="font-size:0.78rem; color:#94A3B8;">Docker Active</div>
-          </div>
-        </div>
+    <div class="vinyl-card">
+      <div class="disc" id="vinylDisc">
+        <div class="disc-hole"></div>
       </div>
+      <div class="eq-bars">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <h3 style="font-family:'Fraunces',serif; font-size:1.35rem; margin-bottom:6px;">Lo-Fi Deploy Radio</h3>
+      <p style="font-size:0.85rem; color:#4a4a44; margin-bottom:16px;">Spin the record for warm synthesized focus chords</p>
+      <button class="brutal-btn btn-terracotta" id="vinylBtn" onclick="toggleVinyl()">Play Vinyl Synth</button>
     </div>
   </section>
 
-  <!-- Kinetic Marquee -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      GITHUB SOURCE CONTROL &nbsp;✦&nbsp; JENKINS AUTOMATION &nbsp;✦&nbsp; SONARQUBE QUALITY GATE &nbsp;✦&nbsp; DOCKER CONTAINERIZATION &nbsp;✦&nbsp; AWS EC2 CLOUD HOSTING &nbsp;✦&nbsp; GITHUB SOURCE CONTROL &nbsp;✦&nbsp; JENKINS AUTOMATION &nbsp;✦&nbsp; SONARQUBE QUALITY GATE &nbsp;✦&nbsp; DOCKER CONTAINERIZATION &nbsp;✦&nbsp; AWS EC2 CLOUD HOSTING &nbsp;✦&nbsp;
-    </div>
-  </div>
+  <!-- Interactive Blueprint Section -->
+  <section id="blueprint" class="section">
+    <h2 class="sec-title">CI/CD Architecture Blueprint</h2>
+    <p class="sec-sub">Switch between the visual workflow stages and the underlying Docker deployment commands.</p>
 
-  <!-- Interactive Architecture Stepper -->
-  <section id="architecture" class="section">
-    <div class="sec-header">
-      <h2 class="sec-title">Interactive Pipeline Architecture</h2>
-      <p class="sec-sub">Select any stage below to inspect how automated deployment works behind the scenes.</p>
-    </div>
-
-    <div class="stepper-layout">
-      <div class="step-tabs">
-        <button class="step-btn active" onclick="selectStage(0, this)">
-          <span class="step-num">STAGE 01</span>
-          <span class="step-name">GitHub Repository Commit</span>
-        </button>
-        <button class="step-btn" onclick="selectStage(1, this)">
-          <span class="step-num">STAGE 02</span>
-          <span class="step-name">Jenkins Pipeline Orchestration</span>
-        </button>
-        <button class="step-btn" onclick="selectStage(2, this)">
-          <span class="step-num">STAGE 03</span>
-          <span class="step-name">SonarQube Static Analysis</span>
-        </button>
-        <button class="step-btn" onclick="selectStage(3, this)">
-          <span class="step-num">STAGE 04</span>
-          <span class="step-name">Docker SSH Production Release</span>
-        </button>
+    <div class="blueprint-box">
+      <div class="tab-header">
+        <button class="tab-pill active" onclick="switchTab('visual', this)">Visual Workflow</button>
+        <button class="tab-pill" onclick="switchTab('docker', this)">Dockerfile &amp; SSH Script</button>
       </div>
 
-      <div class="step-detail-card">
-        <div>
-          <span class="kicker" id="stageTag">STAGE 01 // SOURCE CONTROL</span>
-          <h3 id="stageTitle" style="font-family:'DM Serif Display',serif; font-size:1.85rem; margin-bottom:12px;">GitHub Main Branch Trigger</h3>
-          <p id="stageDesc" style="color:var(--ink-muted); line-height:1.65;">
-            All frontend HTML, CSS, Dockerfile, and Jenkinsfile configurations are version-controlled in the 70174709-art/Jenkins repository.
-          </p>
+      <div class="flow-cards" id="visualView">
+        <div class="flow-step">
+          <h4>01 // GITHUB</h4>
+          <strong>Webhook Push Trigger</strong>
+          <p style="font-size:0.88rem; margin-top:6px;">Code pushed to main branch notifies Jenkins automatically via webhook.</p>
         </div>
-        <pre class="code-snippet" id="stageCode">git add index.html
-git commit -m "Deploy editorial studio interface"
-git push origin main</pre>
+        <div class="flow-step">
+          <h4>02 // JENKINS</h4>
+          <strong>Workspace Build</strong>
+          <p style="font-size:0.88rem; margin-top:6px;">Fetches latest HTML/CSS assets and executes pipeline build steps.</p>
+        </div>
+        <div class="flow-step">
+          <h4>03 // SONARQUBE</h4>
+          <strong>Quality Gate Scan</strong>
+          <p style="font-size:0.88rem; margin-top:6px;">Inspects code quality and security rules before production release.</p>
+        </div>
+        <div class="flow-step">
+          <h4>04 // DOCKER EC2</h4>
+          <strong>Live Port 80 Container</strong>
+          <p style="font-size:0.88rem; margin-top:6px;">Rebuilds container over SSH and serves the updated site live.</p>
+        </div>
       </div>
+
+      <pre class="code-view" id="dockerView">FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+# Jenkins SSH Post-Build Execution:
+docker stop html-container || true
+docker rm html-container || true
+docker build -t html-site .
+docker run -d --name html-container -p 80:80 html-site</pre>
     </div>
   </section>
 
-  <!-- Interactive Cloud Capacity Estimator -->
-  <section id="estimator" class="section" style="padding-top:10px;">
-    <div class="sec-header">
-      <h2 class="sec-title">Cloud Container Capacity Lab</h2>
-      <p class="sec-sub">Adjust daily visitors and builds per week to estimate monthly request volume.</p>
-    </div>
-
-    <div class="calc-card">
-      <div>
-        <div class="slider-group">
-          <div class="slider-label">
-            <span>Daily Active Visitors</span>
-            <span id="visVal" style="color:var(--cobalt);">1,200 / day</span>
-          </div>
-          <input type="range" id="visSlider" min="100" max="10000" step="100" value="1200" oninput="updateCalc()" />
-        </div>
-
-        <div class="slider-group" style="margin-bottom:0;">
-          <div class="slider-label">
-            <span>Automated Jenkins Builds / Week</span>
-            <span id="buildVal" style="color:var(--cobalt);">8 builds</span>
-          </div>
-          <input type="range" id="buildSlider" min="1" max="50" step="1" value="8" oninput="updateCalc()" />
-        </div>
-      </div>
-
-      <div class="calc-result">
-        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink-muted);">Estimated Monthly Requests</div>
-        <div class="calc-big" id="reqTotal">36,000</div>
-        <div style="font-size:0.85rem; color:var(--ink-muted);" id="uptimeBadge">99.98% Container Efficiency</div>
-      </div>
+  <!-- Interactive DevOps Mini Quiz -->
+  <section id="quiz" class="section" style="padding-top:10px;">
+    <div class="quiz-card">
+      <div style="font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:700; margin-bottom:8px;">QUICK CLOUD CHALLENGE</div>
+      <h2 class="sec-title" id="quizQuestion" style="font-size:1.8rem;">1. Which port serves the live Docker web container in Sidra's pipeline?</h2>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div id="quizFeedback" style="font-weight:700; font-size:0.95rem;"></div>
     </div>
   </section>
 
-  <!-- Polaroid Sticky Note Guestbook -->
-  <section id="pinboard" class="section">
-    <div class="sec-header">
-      <h2 class="sec-title">Community Pinboard</h2>
-      <p class="sec-sub">Choose a card color, write a message, and pin it onto Sidra's wall.</p>
-    </div>
+  <!-- Persistent Stamp Guestbook Wall -->
+  <section id="guestbook" class="section">
+    <h2 class="sec-title">Visitor Stamp Wall</h2>
+    <p class="sec-sub">Pick a stamp badge, write a note, and press it onto the board.</p>
 
-    <div class="wall-composer">
-      <div class="composer-row">
-        <input type="text" id="pinAuthor" placeholder="Your Name (e.g., Sara)" />
-        <select id="pinColor">
-          <option value="note-blue">Card Tint: Arctic Blue</option>
-          <option value="note-rose">Card Tint: Coral Rose</option>
-          <option value="note-amber">Card Tint: Warm Cream</option>
-          <option value="note-mint">Card Tint: Fresh Mint</option>
+    <div class="guestbook-wrap">
+      <div class="stamp-inputs">
+        <input type="text" id="stampName" placeholder="Your Name (e.g., Zainab)" />
+        <select id="stampType">
+          <option value="MATCHA APPROVED">Stamp: MATCHA APPROVED</option>
+          <option value="CI/CD WIZARD">Stamp: CI/CD WIZARD</option>
+          <option value="RETRO VIBES">Stamp: RETRO VIBES</option>
+          <option value="TOP DESIGN">Stamp: TOP DESIGN</option>
         </select>
       </div>
-      <div class="composer-row" style="margin-bottom:0;">
-        <input type="text" id="pinMessage" placeholder="Write a note to pin on the board..." />
-        <button class="btn-primary" onclick="addPin()">Pin Note</button>
+      <div class="stamp-inputs" style="margin-bottom:0;">
+        <input type="text" id="stampText" placeholder="Write your message here..." />
+        <button class="brutal-btn btn-matcha" onclick="addStamp()">Stamp Note</button>
       </div>
-    </div>
 
-    <div class="sticky-grid" id="stickyGrid"></div>
+      <div class="stamps-grid" id="stampsGrid"></div>
+    </div>
   </section>
 
   <footer>
-    Engineered &amp; Deployed by <strong>Sidra</strong> • Powered by GitHub, Jenkins, SonarQube &amp; Docker
+    PRINTED &amp; DEPLOYED BY SIDRA • GITHUB • JENKINS • SONARQUBE • DOCKER
   </footer>
 
   <script>
-    // 1. 3D Perspective Tilt Effect
-    const heroCard = document.getElementById('heroCard');
-    function tiltCard(e) {
-      const rect = heroCard.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      heroCard.style.transform = `rotateY(${x / 22}deg) rotateX(${-y / 22}deg)`;
-    }
-    function resetTilt() {
-      heroCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    // 1. Vinyl Lo-Fi Synth Player
+    let actx = null;
+    let playing = false;
+    let nodes = [];
+
+    function toggleVinyl() {
+      const disc = document.getElementById('vinylDisc');
+      const btn = document.getElementById('vinylBtn');
+      if (!playing) {
+        actx = new (window.AudioContext || window.webkitAudioContext)();
+        const chords = [174.61, 220.00, 261.63, 329.63]; // Fmaj7 warm chord
+        chords.forEach(freq => {
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.016;
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start();
+          nodes.push(osc);
+        });
+        disc.classList.add('spinning');
+        btn.textContent = 'Stop Vinyl';
+        playing = true;
+      } else {
+        nodes.forEach(n => n.stop());
+        nodes = [];
+        if (actx) actx.close();
+        disc.classList.remove('spinning');
+        btn.textContent = 'Play Vinyl Synth';
+        playing = false;
+      }
     }
 
-    // 2. Interactive Architecture Stepper
-    const stages = [
+    // 2. Blueprint Tab Switcher
+    function switchTab(view, btn) {
+      document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('visualView').style.display = view === 'visual' ? 'grid' : 'none';
+      document.getElementById('dockerView').style.display = view === 'docker' ? 'block' : 'none';
+    }
+
+    // 3. Interactive DevOps Quiz
+    const questions = [
       {
-        tag: 'STAGE 01 // SOURCE CONTROL',
-        title: 'GitHub Main Branch Trigger',
-        desc: 'All frontend HTML, CSS, Dockerfile, and Jenkinsfile configurations are version-controlled in the 70174709-art/Jenkins repository.',
-        code: 'git add index.html\ngit commit -m "Deploy editorial studio interface"\ngit push origin main'
+        q: "1. Which port serves the live Docker web container in Sidra's pipeline?",
+        opts: ["Port 80", "Port 3306", "Port 22"],
+        ans: 0
       },
       {
-        tag: 'STAGE 02 // CONTINUOUS INTEGRATION',
-        title: 'Jenkins Pipeline Orchestration',
-        desc: 'Jenkins pulls the latest repository workspace automatically and prepares the build environment for static quality scanning.',
-        code: 'pipeline {\n  agent any\n  stages { stage("Checkout") { steps { git branch: "main" } } }\n}'
+        q: "2. Which tool inspects static code quality before deployment?",
+        opts: ["Docker Compose", "SonarQube", "Git Bash"],
+        ans: 1
       },
       {
-        tag: 'STAGE 03 // CODE QUALITY GATE',
-        title: 'SonarQube Static Inspection',
-        desc: 'Every build runs through SonarQube scanner on port 9000 to guarantee zero critical bugs or vulnerabilities before release.',
-        code: 'sonar-scanner \\\n  -Dsonar.projectKey=html-site \\\n  -Dsonar.sources=.'
-      },
-      {
-        tag: 'STAGE 04 // CLOUD DEPLOYMENT',
-        title: 'Docker SSH Production Release',
-        desc: 'Build artifacts are transferred over SSH to the AWS EC2 Docker host, rebuilding and launching the container on Port 80.',
-        code: 'docker stop html-container || true\ndocker build -t html-site .\ndocker run -d --name html-container -p 80:80 html-site'
+        q: "3. What endpoint triggers Jenkins automatically when you push to GitHub?",
+        opts: ["/jenkins-start/", "/github-webhook/", "/docker-run/"],
+        ans: 1
       }
     ];
 
-    function selectStage(idx, btn) {
-      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('stageTag').textContent = stages[idx].tag;
-      document.getElementById('stageTitle').textContent = stages[idx].title;
-      document.getElementById('stageDesc').textContent = stages[idx].desc;
-      document.getElementById('stageCode').textContent = stages[idx].code;
-    }
+    let qIndex = 0;
+    let score = 0;
 
-    // 3. Capacity Calculator
-    function updateCalc() {
-      const visitors = Number(document.getElementById('visSlider').value);
-      const builds = Number(document.getElementById('buildSlider').value);
-      document.getElementById('visVal').textContent = visitors.toLocaleString() + ' / day';
-      document.getElementById('buildVal').textContent = builds + ' builds';
-      document.getElementById('reqTotal').textContent = (visitors * 30).toLocaleString();
-      document.getElementById('uptimeBadge').textContent = `${builds * 4} Automated Releases / Month`;
-    }
-
-    // 4. Persistent Sticky Note Wall
-    const defaultPins = [
-      { author: 'Sidra', color: 'note-blue', text: 'Deployed automatically via Jenkins, SonarQube & Docker on AWS EC2!', claps: 9 },
-      { author: 'Guest Reviewer', color: 'note-rose', text: 'Love the clean editorial split layout and interactive 3D card!', claps: 5 },
-      { author: 'DevOps Peer', color: 'note-mint', text: 'Smooth pipeline stepper and capacity calculator!', claps: 4 }
-    ];
-
-    let pins = JSON.parse(localStorage.getItem('sidra_editorial_pins')) || defaultPins;
-
-    function renderPins() {
-      const grid = document.getElementById('stickyGrid');
-      grid.innerHTML = '';
-      pins.forEach((p, i) => {
-        const card = document.createElement('div');
-        card.className = `sticky-note ${p.color}`;
-        card.innerHTML = `
-          <div>
-            <div class="sticky-top">
-              <span>${escapeStr(p.author)}</span>
-              <span>#${pins.length - i}</span>
-            </div>
-            <div class="sticky-body">${escapeStr(p.text)}</div>
-          </div>
-          <button class="clap-btn" onclick="clapPin(${i})">👏 ${p.claps}</button>
-        `;
-        grid.appendChild(card);
+    function loadQuiz() {
+      const item = questions[qIndex];
+      document.getElementById('quizQuestion').textContent = item.q;
+      const optBox = document.getElementById('quizOptions');
+      optBox.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        optBox.appendChild(btn);
       });
     }
 
-    function addPin() {
-      const authorEl = document.getElementById('pinAuthor');
-      const colorEl = document.getElementById('pinColor');
-      const msgEl = document.getElementById('pinMessage');
-      const author = authorEl.value.trim() || 'Visitor';
-      const text = msgEl.value.trim();
+    function checkAnswer(selected) {
+      const fb = document.getElementById('quizFeedback');
+      if (selected === questions[qIndex].ans) {
+        score++;
+        fb.style.color = '#2D4A3E';
+        fb.textContent = 'Correct! Moving to next question...';
+      } else {
+        fb.style.color = '#E05A47';
+        fb.textContent = 'Not quite! Moving to next question...';
+      }
+      setTimeout(() => {
+        qIndex++;
+        if (qIndex < questions.length) {
+          fb.textContent = '';
+          loadQuiz();
+        } else {
+          document.getElementById('quizQuestion').textContent = `Challenge Complete! Your Score: ${score} / ${questions.length}`;
+          document.getElementById('quizOptions').innerHTML = `<button class="brutal-btn btn-matcha" onclick="restartQuiz()">Play Again</button>`;
+          fb.textContent = '';
+        }
+      }, 900);
+    }
+
+    function restartQuiz() {
+      qIndex = 0;
+      score = 0;
+      loadQuiz();
+    }
+
+    loadQuiz();
+
+    // 4. Persistent Stamp Wall
+    const initialStamps = [
+      { name: 'Sidra', badge: 'CI/CD WIZARD', text: 'Deployed live on AWS EC2 with automated Jenkins & Docker builds!' },
+      { name: 'Visitor', badge: 'MATCHA APPROVED', text: 'Obsessed with the retro vinyl player and matcha-terracotta palette!' }
+    ];
+
+    let stamps = JSON.parse(localStorage.getItem('sidra_matcha_stamps')) || initialStamps;
+
+    function renderStamps() {
+      const grid = document.getElementById('stampsGrid');
+      grid.innerHTML = '';
+      stamps.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'stamp-note';
+        div.innerHTML = `
+          <div>
+            <div class="stamp-header">
+              <span>${clean(s.name)}</span>
+              <span class="stamp-badge">${clean(s.badge)}</span>
+            </div>
+            <p style="font-size:0.92rem; line-height:1.5;">${clean(s.text)}</p>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function addStamp() {
+      const name = document.getElementById('stampName').value.trim() || 'Guest';
+      const badge = document.getElementById('stampType').value;
+      const text = document.getElementById('stampText').value.trim();
       if (!text) return;
 
-      pins.unshift({ author, color: colorEl.value, text, claps: 1 });
-      localStorage.setItem('sidra_editorial_pins', JSON.stringify(pins));
-      authorEl.value = '';
-      msgEl.value = '';
-      renderPins();
+      stamps.unshift({ name, badge, text });
+      localStorage.setItem('sidra_matcha_stamps', JSON.stringify(stamps));
+      document.getElementById('stampName').value = '';
+      document.getElementById('stampText').value = '';
+      renderStamps();
     }
 
-    function clapPin(idx) {
-      pins[idx].claps += 1;
-      localStorage.setItem('sidra_editorial_pins', JSON.stringify(pins));
-      renderPins();
+    function clean(str) {
+      return str.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     }
 
-    function escapeStr(s) {
-      return s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-    }
-
-    renderPins();
+    renderStamps();
   </script>
 </body>
 </html>
