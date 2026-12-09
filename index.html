@@ -3,20 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIDRA | Matcha & Terracotta DevOps Press</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>SIDRA | Aurora Cloud & Glass Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #F7F3EB;
-      --paper-dark: #EDE6D6;
-      --ink: #1E1E1C;
-      --matcha: #2D4A3E;
-      --matcha-light: #D8E6DF;
-      --terracotta: #E05A47;
-      --mustard: #E9B44C;
-      --white: #FFFFFF;
-      --shadow-brutal: 5px 5px 0px #1E1E1C;
-      --shadow-brutal-sm: 3px 3px 0px #1E1E1C;
+      --bg-deep: #050B14;
+      --bg-glass: rgba(11, 25, 44, 0.72);
+      --bg-glass-strong: rgba(15, 34, 58, 0.88);
+      --aurora-teal: #00F5D4;
+      --aurora-violet: #9B5DE5;
+      --aurora-blue: #00BBF9;
+      --text-main: #F8FAFC;
+      --text-dim: #94A3B8;
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --shadow-glow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    body.glacier-mode {
+      --bg-deep: #EDF6F9;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-glass-strong: rgba(255, 255, 255, 0.95);
+      --aurora-teal: #008080;
+      --aurora-violet: #6930C3;
+      --aurora-blue: #0077B6;
+      --text-main: #0B192C;
+      --text-dim: #475569;
+      --border-glass: rgba(11, 25, 44, 0.14);
+      --shadow-glow: 0 18px 40px rgba(11, 25, 44, 0.1);
     }
 
     * {
@@ -27,59 +40,57 @@
     }
 
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      background-color: var(--paper);
-      background-image: radial-gradient(#cfc6b4 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
       overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
     }
 
-    /* Top Retro Press Strip */
-    .press-strip {
-      background: var(--matcha);
-      color: var(--paper);
-      padding: 9px 16px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      text-align: center;
-      letter-spacing: 1.5px;
-      border-bottom: 2px solid var(--ink);
+    #aurora-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    /* Navigation Bar */
+    /* Floating Dock Header */
     header {
       position: sticky;
-      top: 0;
+      top: 16px;
       z-index: 100;
-      background: var(--paper);
-      border-bottom: 2px solid var(--ink);
-      padding: 16px 6%;
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 13px 24px;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: var(--shadow-glow);
     }
 
-    .logo {
-      font-family: 'Fraunces', serif;
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--ink);
+    .brand {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.75rem;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .logo-stamp {
-      background: var(--terracotta);
-      color: var(--white);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      transform: rotate(-3deg);
+    .live-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--aurora-teal);
+      box-shadow: 0 0 12px var(--aurora-teal);
     }
 
     .nav-links {
@@ -90,648 +101,696 @@
 
     .nav-links a {
       text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--terracotta);
+      color: var(--aurora-teal);
     }
 
-    .brutal-btn {
-      background: var(--mustard);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: var(--shadow-brutal-sm);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .brutal-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-brutal);
-    }
-
-    .brutal-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink);
-    }
-
-    .btn-terracotta {
-      background: var(--terracotta);
-      color: var(--white);
-    }
-
-    .btn-matcha {
-      background: var(--matcha);
-      color: var(--white);
-    }
-
-    /* Hero Section + Interactive Vinyl Player */
-    .hero-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 70px 24px 60px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
+    .dock-actions {
+      display: flex;
+      gap: 10px;
       align-items: center;
     }
 
-    .issue-tag {
-      display: inline-block;
-      background: var(--matcha-light);
-      border: 2px solid var(--ink);
-      padding: 6px 14px;
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 8px 16px;
       border-radius: 50px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .glass-btn:hover {
+      border-color: var(--aurora-teal);
+      color: var(--aurora-teal);
+    }
+
+    .kbd-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      opacity: 0.75;
+      margin-left: 4px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 95px 24px 75px;
+      text-align: center;
+    }
+
+    .aurora-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 50px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--aurora-teal);
+      margin-bottom: 24px;
     }
 
     .hero-h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.7rem, 5vw, 4.3rem);
-      line-height: 1.06;
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      line-height: 1.04;
+      font-weight: 400;
       margin-bottom: 20px;
     }
 
     .hero-h1 em {
-      color: var(--terracotta);
+      background: linear-gradient(90deg, var(--aurora-teal), var(--aurora-blue), var(--aurora-violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-style: italic;
     }
 
-    .hero-copy {
-      font-size: 1.05rem;
+    .hero-sub {
+      max-width: 610px;
+      margin: 0 auto 36px;
+      color: var(--text-dim);
+      font-size: 1.06rem;
       line-height: 1.65;
-      color: #3d3d38;
-      max-width: 540px;
-      margin-bottom: 30px;
     }
 
-    .hero-cta-group {
+    .cta-cluster {
       display: flex;
+      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    /* Interactive Vinyl Record Card */
-    .vinyl-card {
-      background: var(--white);
-      border: 2.5px solid var(--ink);
-      border-radius: 22px;
-      padding: 30px;
-      box-shadow: var(--shadow-brutal);
-      text-align: center;
+    .btn-aurora {
+      background: linear-gradient(135deg, var(--aurora-teal), var(--aurora-blue));
+      color: #050B14;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 245, 212, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .disc {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--terracotta) 0 22%, var(--ink) 23% 26%, #2c2c29 27% 45%, var(--ink) 46% 48%, #2c2c29 49% 100%);
-      border: 3px solid var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+    .btn-aurora:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 245, 212, 0.38);
     }
 
-    .disc.spinning {
-      animation: spinDisc 4s linear infinite;
+    .btn-secondary {
+      background: var(--bg-glass);
+      color: var(--text-main);
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border-glass);
+      cursor: pointer;
+      transition: border-color 0.2s;
     }
 
-    .disc-hole {
-      width: 18px;
-      height: 18px;
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 50%;
+    .btn-secondary:hover {
+      border-color: var(--aurora-teal);
     }
 
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .eq-bars {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 5px;
-      height: 24px;
-      margin-bottom: 16px;
-    }
-
-    .eq-bar {
-      width: 6px;
-      height: 6px;
-      background: var(--matcha);
-      border: 1px solid var(--ink);
-      transition: height 0.2s;
-    }
-
-    .spinning ~ .eq-bars .eq-bar {
-      animation: bounceBar 0.7s infinite alternate;
-    }
-
-    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
-    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
-    .eq-bar:nth-child(5) { animation-delay: 0.25s; }
-
-    @keyframes bounceBar {
-      from { height: 6px; }
-      to { height: 24px; }
-    }
-
-    /* Main Container */
+    /* Sections */
     .section {
-      max-width: 1180px;
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 75px 24px;
+      padding: 65px 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
     }
 
     .sec-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 3.8vw, 2.8rem);
-      margin-bottom: 10px;
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 400;
     }
 
-    .sec-sub {
-      color: #4a4a44;
-      margin-bottom: 36px;
-      font-size: 1rem;
+    .sec-desc {
+      color: var(--text-dim);
+      font-size: 0.95rem;
     }
 
-    /* Tabbed Blueprint Box */
-    .blueprint-box {
-      background: var(--white);
-      border: 2.5px solid var(--ink);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--shadow-brutal);
-    }
-
-    .tab-header {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-      border-bottom: 2px solid var(--paper-dark);
-      padding-bottom: 16px;
-    }
-
-    .tab-pill {
-      padding: 8px 18px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      background: var(--paper);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .tab-pill.active {
-      background: var(--matcha);
-      color: var(--white);
-    }
-
-    .flow-cards {
+    /* Live Telemetry & Sparkline Grid */
+    .telemetry-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
-    .flow-step {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      padding: 20px;
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.25s, border-color 0.25s;
     }
 
-    .flow-step h4 {
-      font-family: 'Space Mono', monospace;
-      color: var(--terracotta);
-      font-size: 0.85rem;
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--aurora-teal);
+    }
+
+    .node-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--aurora-teal);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .metric-big {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.4rem;
       margin-bottom: 6px;
     }
 
-    .code-view {
-      display: none;
-      background: var(--ink);
-      color: #E9B44C;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.86rem;
-      padding: 22px;
-      border-radius: 14px;
-      line-height: 1.65;
-      overflow-x: auto;
+    .sparkline {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+      margin-top: 16px;
     }
 
-    /* Interactive DevOps Trivia Quiz */
-    .quiz-card {
-      background: var(--matcha-light);
-      border: 2.5px solid var(--ink);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: var(--shadow-brutal);
+    .spark-bar {
+      flex: 1;
+      background: linear-gradient(to top, var(--aurora-violet), var(--aurora-teal));
+      border-radius: 4px;
+      transition: height 0.4s ease;
     }
 
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* Pipeline Release Log */
+    .release-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .release-item {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
-      margin: 20px 0;
     }
 
-    .quiz-opt {
-      background: var(--white);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 14px 18px;
-      text-align: left;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow-brutal-sm);
-      transition: background 0.2s;
+    .stage-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 50px;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--aurora-teal);
+      border: 1px solid rgba(0, 245, 212, 0.35);
     }
 
-    .quiz-opt:hover {
-      background: var(--mustard);
+    /* Guestbook Capsule Wall */
+    .capsule-form {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 28px;
     }
 
-    /* Stamp-Card Guestbook Wall */
-    .guestbook-wrap {
-      background: var(--white);
-      border: 2.5px solid var(--ink);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: var(--shadow-brutal);
-    }
-
-    .stamp-inputs {
+    .input-row {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .stamp-inputs input, .stamp-inputs select {
+    .aurora-input, .aurora-select {
       flex: 1;
       min-width: 200px;
       padding: 13px 16px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      background: var(--paper);
+      border-radius: 14px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
     }
 
-    .stamps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 28px;
+    body.glacier-mode .aurora-input,
+    body.glacier-mode .aurora-select {
+      background: #ffffff;
     }
 
-    .stamp-note {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow-brutal-sm);
+    .aurora-input:focus {
+      border-color: var(--aurora-teal);
+    }
+
+    .capsules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .capsule-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-top: 3px solid var(--aurora-teal);
+      border-radius: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .stamp-header {
+    .cap-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-size: 0.8rem;
+      color: var(--aurora-teal);
+      font-family: 'JetBrains Mono', monospace;
       margin-bottom: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
     }
 
-    .stamp-badge {
-      background: var(--terracotta);
-      color: var(--white);
-      padding: 2px 9px;
-      border: 1.5px solid var(--ink);
+    .cap-text {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .star-btn {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 5px 12px;
       border-radius: 50px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Command Palette Modal (Ctrl+K) */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 20, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 14vh;
+    }
+
+    .cmd-overlay.open {
+      display: flex;
+    }
+
+    .cmd-modal {
+      width: 92%;
+      max-width: 480px;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--aurora-teal);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .cmd-top {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--aurora-teal);
+    }
+
+    .cmd-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cmd-item {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cmd-item:hover {
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--aurora-teal);
     }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 36px 20px;
-      border-top: 2px solid var(--ink);
-      background: var(--paper-dark);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.82rem;
+      padding: 40px 20px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
     }
 
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .nav-links a:not(.brutal-btn) { display: none; }
+    @media (max-width: 760px) {
+      header { border-radius: 20px; margin: 10px 12px 0; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="press-strip">ISSUE NO. 04 • AUTOMATED CI/CD PRESS • GITHUB → JENKINS → SONARQUBE → DOCKER</div>
+  <canvas id="aurora-canvas"></canvas>
 
+  <!-- Floating Glass Dock -->
   <header>
-    <a href="#top" class="logo">SIDRA <span class="logo-stamp">LIVE 2026</span></a>
+    <a href="#top" class="brand"><span class="live-orb"></span> SIDRA</a>
     <nav class="nav-links">
-      <a href="#blueprint">Blueprint</a>
-      <a href="#quiz">DevOps Quiz</a>
-      <a href="#guestbook" class="brutal-btn btn-terracotta">Stamp a Note</a>
+      <a href="#telemetry">Telemetry</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#guestbook">Capsules</a>
     </nav>
+    <div class="dock-actions">
+      <button class="glass-btn" onclick="openCmd()">Command <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="glass-btn" id="modeBtn" onclick="toggleFrost()">Glacier Mode</button>
+    </div>
   </header>
 
-  <!-- Hero + Interactive Vinyl Synth -->
-  <section id="top" class="hero-grid">
-    <div>
-      <div class="issue-tag">MATCHA &amp; TERRACOTTA EDITION</div>
-      <h1 class="hero-h1">Tactile Web Craft Meets <em>Automated</em> Cloud Pipelines.</h1>
-      <p class="hero-copy">
-        Engineered by Sidra with zero-touch continuous deployment. Every GitHub push triggers automated SonarQube inspection and live Docker container updates on AWS EC2.
-      </p>
-      <div class="hero-cta-group">
-        <a href="#blueprint" class="brutal-btn btn-matcha">Inspect Blueprint</a>
-        <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="brutal-btn">GitHub Source</a>
-      </div>
-    </div>
-
-    <div class="vinyl-card">
-      <div class="disc" id="vinylDisc">
-        <div class="disc-hole"></div>
-      </div>
-      <div class="eq-bars">
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-      </div>
-      <h3 style="font-family:'Fraunces',serif; font-size:1.35rem; margin-bottom:6px;">Lo-Fi Deploy Radio</h3>
-      <p style="font-size:0.85rem; color:#4a4a44; margin-bottom:16px;">Spin the record for warm synthesized focus chords</p>
-      <button class="brutal-btn btn-terracotta" id="vinylBtn" onclick="toggleVinyl()">Play Vinyl Synth</button>
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="aurora-pill">AUTOMATED CI/CD • AWS EC2 • DOCKER LIVE</div>
+    <h1 class="hero-h1">Cloud Engineering in <em>Northern Lights</em></h1>
+    <p class="hero-sub">
+      Designed and automated by Sidra. Every push to GitHub triggers continuous integration in Jenkins, static code verification in SonarQube, and instant container deployment.
+    </p>
+    <div class="cta-cluster">
+      <a href="#telemetry" class="btn-aurora">Inspect Live Telemetry</a>
+      <a href="#guestbook" class="btn-secondary">Leave a Time Capsule</a>
     </div>
   </section>
 
-  <!-- Interactive Blueprint Section -->
-  <section id="blueprint" class="section">
-    <h2 class="sec-title">CI/CD Architecture Blueprint</h2>
-    <p class="sec-sub">Switch between the visual workflow stages and the underlying Docker deployment commands.</p>
+  <!-- Live Telemetry & Latency Sparklines -->
+  <section id="telemetry" class="section">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Live Infrastructure Pulse</h2>
+        <p class="sec-desc">Real-time simulated node diagnostics across your CI/CD servers</p>
+      </div>
+      <button class="glass-btn" onclick="refreshMetrics()">Ping Nodes &#8635;</button>
+    </div>
 
-    <div class="blueprint-box">
-      <div class="tab-header">
-        <button class="tab-pill active" onclick="switchTab('visual', this)">Visual Workflow</button>
-        <button class="tab-pill" onclick="switchTab('docker', this)">Dockerfile &amp; SSH Script</button>
+    <div class="telemetry-grid">
+      <div class="glass-card">
+        <div class="node-label"><span>DOCKER HOST // PORT 80</span><span>ONLINE</span></div>
+        <div class="metric-big" id="dockerPing">14 ms</div>
+        <div style="font-size:0.84rem; color:var(--text-dim);">16.178.124.124 • Nginx Alpine</div>
+        <div class="sparkline" id="spark0"></div>
       </div>
 
-      <div class="flow-cards" id="visualView">
-        <div class="flow-step">
-          <h4>01 // GITHUB</h4>
-          <strong>Webhook Push Trigger</strong>
-          <p style="font-size:0.88rem; margin-top:6px;">Code pushed to main branch notifies Jenkins automatically via webhook.</p>
-        </div>
-        <div class="flow-step">
-          <h4>02 // JENKINS</h4>
-          <strong>Workspace Build</strong>
-          <p style="font-size:0.88rem; margin-top:6px;">Fetches latest HTML/CSS assets and executes pipeline build steps.</p>
-        </div>
-        <div class="flow-step">
-          <h4>03 // SONARQUBE</h4>
-          <strong>Quality Gate Scan</strong>
-          <p style="font-size:0.88rem; margin-top:6px;">Inspects code quality and security rules before production release.</p>
-        </div>
-        <div class="flow-step">
-          <h4>04 // DOCKER EC2</h4>
-          <strong>Live Port 80 Container</strong>
-          <p style="font-size:0.88rem; margin-top:6px;">Rebuilds container over SSH and serves the updated site live.</p>
-        </div>
+      <div class="glass-card">
+        <div class="node-label"><span>JENKINS CI // PORT 8080</span><span>READY</span></div>
+        <div class="metric-big" id="jenkinsPing">22 ms</div>
+        <div style="font-size:0.84rem; color:var(--text-dim);">13.211.18.49 • Webhook Active</div>
+        <div class="sparkline" id="spark1"></div>
       </div>
 
-      <pre class="code-view" id="dockerView">FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
-EXPOSE 80
-
-# Jenkins SSH Post-Build Execution:
-docker stop html-container || true
-docker rm html-container || true
-docker build -t html-site .
-docker run -d --name html-container -p 80:80 html-site</pre>
+      <div class="glass-card">
+        <div class="node-label"><span>SONARQUBE // PORT 9000</span><span>PASSED</span></div>
+        <div class="metric-big" id="sonarPing">19 ms</div>
+        <div style="font-size:0.84rem; color:var(--text-dim);">3.25.131.233 • Quality Gate A</div>
+        <div class="sparkline" id="spark2"></div>
+      </div>
     </div>
   </section>
 
-  <!-- Interactive DevOps Mini Quiz -->
-  <section id="quiz" class="section" style="padding-top:10px;">
-    <div class="quiz-card">
-      <div style="font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:700; margin-bottom:8px;">QUICK CLOUD CHALLENGE</div>
-      <h2 class="sec-title" id="quizQuestion" style="font-size:1.8rem;">1. Which port serves the live Docker web container in Sidra's pipeline?</h2>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div id="quizFeedback" style="font-weight:700; font-size:0.95rem;"></div>
+  <!-- Pipeline Stages -->
+  <section id="pipeline" class="section">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Automated Release Flow</h2>
+        <p class="sec-desc">End-to-end delivery from 70174709-art/Jenkins to production</p>
+      </div>
+      <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="glass-btn">Open GitHub Repo &#8599;</a>
+    </div>
+
+    <div class="release-list">
+      <div class="release-item">
+        <div>
+          <strong>01. GitHub Webhook Push</strong>
+          <div style="font-size:0.86rem; color:var(--text-dim); margin-top:3px;">Commits to main branch instantly notify Jenkins via /github-webhook/</div>
+        </div>
+        <span class="stage-pill">TRIGGERED</span>
+      </div>
+      <div class="release-item">
+        <div>
+          <strong>02. SonarQube Static Analysis</strong>
+          <div style="font-size:0.86rem; color:var(--text-dim); margin-top:3px;">Scans HTML, CSS, and JS files for bugs and security hotspots</div>
+        </div>
+        <span class="stage-pill">VERIFIED</span>
+      </div>
+      <div class="release-item">
+        <div>
+          <strong>03. Docker Container Deployment</strong>
+          <div style="font-size:0.86rem; color:var(--text-dim); margin-top:3px;">Transfers artifacts over SSH and restarts container on Port 80</div>
+        </div>
+        <span class="stage-pill">LIVE ON EC2</span>
+      </div>
     </div>
   </section>
 
-  <!-- Persistent Stamp Guestbook Wall -->
+  <!-- Persistent Capsule Guestbook -->
   <section id="guestbook" class="section">
-    <h2 class="sec-title">Visitor Stamp Wall</h2>
-    <p class="sec-sub">Pick a stamp badge, write a note, and press it onto the board.</p>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Aurora Capsule Wall</h2>
+        <p class="sec-desc">Seal a note inside a glass capsule — saved locally in your browser</p>
+      </div>
+    </div>
 
-    <div class="guestbook-wrap">
-      <div class="stamp-inputs">
-        <input type="text" id="stampName" placeholder="Your Name (e.g., Zainab)" />
-        <select id="stampType">
-          <option value="MATCHA APPROVED">Stamp: MATCHA APPROVED</option>
-          <option value="CI/CD WIZARD">Stamp: CI/CD WIZARD</option>
-          <option value="RETRO VIBES">Stamp: RETRO VIBES</option>
-          <option value="TOP DESIGN">Stamp: TOP DESIGN</option>
+    <div class="capsule-form">
+      <div class="input-row">
+        <input type="text" id="capName" class="aurora-input" placeholder="Your Name (e.g., Ayesha)" />
+        <select id="capTag" class="aurora-select">
+          <option value="AURORA GLOW">Tag: AURORA GLOW</option>
+          <option value="DEVOPS PRO">Tag: DEVOPS PRO</option>
+          <option value="CLOUD MAGIC">Tag: CLOUD MAGIC</option>
+          <option value="CLEAN UI">Tag: CLEAN UI</option>
         </select>
       </div>
-      <div class="stamp-inputs" style="margin-bottom:0;">
-        <input type="text" id="stampText" placeholder="Write your message here..." />
-        <button class="brutal-btn btn-matcha" onclick="addStamp()">Stamp Note</button>
+      <div class="input-row" style="margin-bottom:0;">
+        <input type="text" id="capMsg" class="aurora-input" placeholder="Write your message here..." />
+        <button class="btn-aurora" onclick="sealCapsule()">Seal Capsule</button>
       </div>
-
-      <div class="stamps-grid" id="stampsGrid"></div>
     </div>
+
+    <div class="capsules-grid" id="capsulesGrid"></div>
   </section>
 
   <footer>
-    PRINTED &amp; DEPLOYED BY SIDRA • GITHUB • JENKINS • SONARQUBE • DOCKER
+    Engineered under the Northern Lights by <strong>Sidra</strong> • Jenkins • SonarQube • Docker
   </footer>
 
+  <!-- Command Palette Modal -->
+  <div class="cmd-overlay" id="cmdOverlay" onclick="closeCmd()">
+    <div class="cmd-modal" onclick="event.stopPropagation()">
+      <div class="cmd-top">
+        <span>SIDRA QUICK LAUNCHER</span>
+        <span style="cursor:pointer;" onclick="closeCmd()">ESC</span>
+      </div>
+      <div class="cmd-list">
+        <button class="cmd-item" onclick="jumpTo('#telemetry')"><span>Jump to Live Telemetry</span><span>#telemetry</span></button>
+        <button class="cmd-item" onclick="jumpTo('#pipeline')"><span>Inspect Release Pipeline</span><span>#pipeline</span></button>
+        <button class="cmd-item" onclick="jumpTo('#guestbook')"><span>Leave a Time Capsule</span><span>#guestbook</span></button>
+        <button class="cmd-item" onclick="toggleFrost(); closeCmd();"><span>Toggle Aurora / Glacier Theme</span><span>Theme</span></button>
+        <button class="cmd-item" onclick="refreshMetrics(); closeCmd();"><span>Ping Cloud Nodes</span><span>Diag</span></button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 1. Vinyl Lo-Fi Synth Player
-    let actx = null;
-    let playing = false;
-    let nodes = [];
+    // 1. Fluid Aurora Borealis Canvas
+    const canvas = document.getElementById('aurora-canvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
 
-    function toggleVinyl() {
-      const disc = document.getElementById('vinylDisc');
-      const btn = document.getElementById('vinylBtn');
-      if (!playing) {
-        actx = new (window.AudioContext || window.webkitAudioContext)();
-        const chords = [174.61, 220.00, 261.63, 329.63]; // Fmaj7 warm chord
-        chords.forEach(freq => {
-          const osc = actx.createOscillator();
-          const gain = actx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = freq;
-          gain.gain.value = 0.016;
-          osc.connect(gain);
-          gain.connect(actx.destination);
-          osc.start();
-          nodes.push(osc);
-        });
-        disc.classList.add('spinning');
-        btn.textContent = 'Stop Vinyl';
-        playing = true;
-      } else {
-        nodes.forEach(n => n.stop());
-        nodes = [];
-        if (actx) actx.close();
-        disc.classList.remove('spinning');
-        btn.textContent = 'Play Vinyl Synth';
-        playing = false;
-      }
+    function resizeAurora() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resizeAurora);
+    resizeAurora();
 
-    // 2. Blueprint Tab Switcher
-    function switchTab(view, btn) {
-      document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('visualView').style.display = view === 'visual' ? 'grid' : 'none';
-      document.getElementById('dockerView').style.display = view === 'docker' ? 'block' : 'none';
-    }
+    function drawAurora() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      t += 0.008;
 
-    // 3. Interactive DevOps Quiz
-    const questions = [
-      {
-        q: "1. Which port serves the live Docker web container in Sidra's pipeline?",
-        opts: ["Port 80", "Port 3306", "Port 22"],
-        ans: 0
-      },
-      {
-        q: "2. Which tool inspects static code quality before deployment?",
-        opts: ["Docker Compose", "SonarQube", "Git Bash"],
-        ans: 1
-      },
-      {
-        q: "3. What endpoint triggers Jenkins automatically when you push to GitHub?",
-        opts: ["/jenkins-start/", "/github-webhook/", "/docker-run/"],
-        ans: 1
-      }
-    ];
+      const ribbons = [
+        { color: 'rgba(0, 245, 212, 0.14)', yBase: 0.28, amp: 70, freq: 0.0025, speed: 1 },
+        { color: 'rgba(155, 93, 229, 0.15)', yBase: 0.42, amp: 90, freq: 0.002, speed: -0.8 },
+        { color: 'rgba(0, 187, 249, 0.12)', yBase: 0.55, amp: 65, freq: 0.003, speed: 1.2 }
+      ];
 
-    let qIndex = 0;
-    let score = 0;
-
-    function loadQuiz() {
-      const item = questions[qIndex];
-      document.getElementById('quizQuestion').textContent = item.q;
-      const optBox = document.getElementById('quizOptions');
-      optBox.innerHTML = '';
-      item.opts.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
-        btn.textContent = opt;
-        btn.onclick = () => checkAnswer(i);
-        optBox.appendChild(btn);
-      });
-    }
-
-    function checkAnswer(selected) {
-      const fb = document.getElementById('quizFeedback');
-      if (selected === questions[qIndex].ans) {
-        score++;
-        fb.style.color = '#2D4A3E';
-        fb.textContent = 'Correct! Moving to next question...';
-      } else {
-        fb.style.color = '#E05A47';
-        fb.textContent = 'Not quite! Moving to next question...';
-      }
-      setTimeout(() => {
-        qIndex++;
-        if (qIndex < questions.length) {
-          fb.textContent = '';
-          loadQuiz();
-        } else {
-          document.getElementById('quizQuestion').textContent = `Challenge Complete! Your Score: ${score} / ${questions.length}`;
-          document.getElementById('quizOptions').innerHTML = `<button class="brutal-btn btn-matcha" onclick="restartQuiz()">Play Again</button>`;
-          fb.textContent = '';
+      ribbons.forEach(r => {
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height);
+        for (let x = 0; x <= canvas.width; x += 20) {
+          const y = canvas.height * r.yBase +
+            Math.sin(x * r.freq + t * r.speed) * r.amp +
+            Math.cos(x * r.freq * 1.6 - t) * (r.amp * 0.4);
+          ctx.lineTo(x, y);
         }
-      }, 900);
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.closePath();
+        ctx.fillStyle = r.color;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawAurora);
+    }
+    drawAurora();
+
+    // 2. Theme Toggle & Command Palette
+    function toggleFrost() {
+      document.body.classList.toggle('glacier-mode');
+      document.getElementById('modeBtn').textContent =
+        document.body.classList.contains('glacier-mode') ? 'Aurora Night' : 'Glacier Mode';
     }
 
-    function restartQuiz() {
-      qIndex = 0;
-      score = 0;
-      loadQuiz();
+    function openCmd() {
+      document.getElementById('cmdOverlay').classList.add('open');
     }
 
-    loadQuiz();
+    function closeCmd() {
+      document.getElementById('cmdOverlay').classList.remove('open');
+    }
 
-    // 4. Persistent Stamp Wall
-    const initialStamps = [
-      { name: 'Sidra', badge: 'CI/CD WIZARD', text: 'Deployed live on AWS EC2 with automated Jenkins & Docker builds!' },
-      { name: 'Visitor', badge: 'MATCHA APPROVED', text: 'Obsessed with the retro vinyl player and matcha-terracotta palette!' }
+    function jumpTo(selector) {
+      closeCmd();
+      document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmd();
+      }
+      if (e.key === 'Escape') closeCmd();
+    });
+
+    // 3. Telemetry Sparklines
+    function buildSparkline(id) {
+      const box = document.getElementById(id);
+      box.innerHTML = '';
+      for (let i = 0; i < 14; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'spark-bar';
+        bar.style.height = (Math.floor(Math.random() * 75) + 25) + '%';
+        box.appendChild(bar);
+      }
+    }
+
+    function refreshMetrics() {
+      document.getElementById('dockerPing').textContent = (Math.floor(Math.random() * 10) + 11) + ' ms';
+      document.getElementById('jenkinsPing').textContent = (Math.floor(Math.random() * 12) + 18) + ' ms';
+      document.getElementById('sonarPing').textContent = (Math.floor(Math.random() * 11) + 15) + ' ms';
+      ['spark0', 'spark1', 'spark2'].forEach(buildSparkline);
+    }
+    refreshMetrics();
+
+    // 4. Persistent Capsules Guestbook
+    const starterCapsules = [
+      { name: 'Sidra', tag: 'DEVOPS PRO', text: 'Automated CI/CD pipeline running smoothly across GitHub, Jenkins, SonarQube & Docker!', stars: 8 },
+      { name: 'Explorer', tag: 'AURORA GLOW', text: 'Love the northern lights background and Ctrl+K quick command launcher!', stars: 4 }
     ];
 
-    let stamps = JSON.parse(localStorage.getItem('sidra_matcha_stamps')) || initialStamps;
+    let capsules = JSON.parse(localStorage.getItem('sidra_aurora_capsules')) || starterCapsules;
 
-    function renderStamps() {
-      const grid = document.getElementById('stampsGrid');
+    function renderCapsules() {
+      const grid = document.getElementById('capsulesGrid');
       grid.innerHTML = '';
-      stamps.forEach(s => {
-        const div = document.createElement('div');
-        div.className = 'stamp-note';
-        div.innerHTML = `
+      capsules.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'capsule-card';
+        card.innerHTML = `
           <div>
-            <div class="stamp-header">
-              <span>${clean(s.name)}</span>
-              <span class="stamp-badge">${clean(s.badge)}</span>
+            <div class="cap-head">
+              <span>${esc(c.name)}</span>
+              <span>[${esc(c.tag)}]</span>
             </div>
-            <p style="font-size:0.92rem; line-height:1.5;">${clean(s.text)}</p>
+            <div class="cap-text">${esc(c.text)}</div>
           </div>
+          <button class="star-btn" onclick="starCap(${idx})">&#9733; ${c.stars}</button>
         `;
-        grid.appendChild(div);
+        grid.appendChild(card);
       });
     }
 
-    function addStamp() {
-      const name = document.getElementById('stampName').value.trim() || 'Guest';
-      const badge = document.getElementById('stampType').value;
-      const text = document.getElementById('stampText').value.trim();
+    function sealCapsule() {
+      const name = document.getElementById('capName').value.trim() || 'Guest';
+      const tag = document.getElementById('capTag').value;
+      const text = document.getElementById('capMsg').value.trim();
       if (!text) return;
 
-      stamps.unshift({ name, badge, text });
-      localStorage.setItem('sidra_matcha_stamps', JSON.stringify(stamps));
-      document.getElementById('stampName').value = '';
-      document.getElementById('stampText').value = '';
-      renderStamps();
+      capsules.unshift({ name, tag, text, stars: 1 });
+      localStorage.setItem('sidra_aurora_capsules', JSON.stringify(capsules));
+      document.getElementById('capName').value = '';
+      document.getElementById('capMsg').value = '';
+      renderCapsules();
     }
 
-    function clean(str) {
-      return str.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    function starCap(i) {
+      capsules[i].stars += 1;
+      localStorage.setItem('sidra_aurora_capsules', JSON.stringify(capsules));
+      renderCapsules();
     }
 
-    renderStamps();
+    function esc(s) {
+      return s.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    renderCapsules();
   </script>
 </body>
 </html>
