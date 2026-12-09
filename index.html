@@ -3,1271 +3,619 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIDRA | Midnight Nebula & Cloud Sanctuary</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>SIDRA | Bento Cloud & Creative Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --obsidian: #0E0810;
-      --midnight-violet: #271C36;
-      --twilight-purple: #3A2952;
-      --nebula-purple: #4E376E;
-      --starlight-violet: #6B4E90;
-      --text-white: #FFFFFF;
-      --text-muted: rgba(255, 255, 255, 0.78);
-      --border-subtle: rgba(255, 255, 255, 0.16);
-      --shadow-deep: 0 20px 50px rgba(5, 2, 8, 0.85);
+      --bg-void: #07110e;
+      --bg-tile: rgba(14, 31, 26, 0.85);
+      --bg-tile-hover: rgba(20, 44, 37, 0.95);
+      --emerald-glow: #10b981;
+      --champagne: #f3d5a5;
+      --champagne-soft: rgba(243, 213, 165, 0.78);
+      --white: #ffffff;
+      --border-line: rgba(243, 213, 165, 0.18);
+      --shadow-card: 0 20px 45px rgba(2, 8, 6, 0.75);
+    }
+
+    body.obsidian-gold {
+      --bg-void: #0b0b0d;
+      --bg-tile: rgba(22, 22, 26, 0.88);
+      --bg-tile-hover: rgba(32, 32, 38, 0.95);
+      --emerald-glow: #eab308;
+      --champagne: #fde68a;
+      --champagne-soft: rgba(253, 230, 138, 0.75);
+      --border-line: rgba(253, 230, 138, 0.2);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--obsidian);
-      color: var(--text-white);
-      overflow-x: hidden;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(243, 213, 165, 0.1), transparent 50%);
+      color: var(--white);
+      min-height: 100vh;
+      padding: 28px 5% 60px;
+      transition: background-color 0.4s ease;
     }
 
-    #star-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Top Starlight Ticker */
-    .nebula-ticker {
-      position: relative;
-      z-index: 101;
-      background: linear-gradient(90deg, var(--obsidian), var(--twilight-purple), var(--nebula-purple), var(--midnight-violet));
-      color: var(--text-white);
-      text-align: center;
-      padding: 9px 16px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    /* Sticky Dark Glass Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(14, 8, 16, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 15px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      font-family: 'Cinzel', serif;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text-white);
-      text-decoration: none;
-      letter-spacing: 3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-white);
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      transition: opacity 0.25s;
-    }
-
-    .nav-links a:hover {
-      opacity: 0.72;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .icon-pill {
-      background: var(--midnight-violet);
-      color: var(--text-white);
-      border: 1px solid var(--border-subtle);
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .icon-pill:hover {
-      background: var(--starlight-violet);
-      border-color: var(--text-white);
-    }
-
-    /* Hero Carousel Section */
-    .hero {
-      position: relative;
-      z-index: 1;
-      background: radial-gradient(circle at 75% 20%, rgba(107, 78, 144, 0.35), transparent 55%),
-                  linear-gradient(160deg, var(--obsidian) 0%, var(--midnight-violet) 52%, var(--twilight-purple) 100%);
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 75px 8%;
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .slide {
-      display: none;
-      max-width: 840px;
-      animation: fadeUp 0.55s ease;
-    }
-
-    .slide.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .nebula-badge {
-      display: inline-block;
-      padding: 7px 22px;
-      border-radius: 50px;
-      background: rgba(58, 41, 82, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: var(--text-white);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5.5vw, 4.3rem);
-      font-weight: 700;
-      color: var(--text-white);
-      line-height: 1.15;
-      margin-bottom: 18px;
-      text-shadow: 0 10px 35px rgba(14, 8, 16, 0.85);
-    }
-
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      max-width: 620px;
-      margin: 0 auto 34px;
-    }
-
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
-      color: var(--text-white);
-      padding: 14px 32px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(14, 8, 16, 0.65);
-      transition: transform 0.25s, background 0.25s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      background: var(--starlight-violet);
-    }
-
-    .btn-secondary {
-      background: rgba(14, 8, 16, 0.65);
-      color: var(--text-white);
-      padding: 14px 32px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .btn-secondary:hover {
-      background: var(--twilight-purple);
-    }
-
-    .slider-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(14, 8, 16, 0.75);
-      color: var(--text-white);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 1.25rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s;
-    }
-
-    .slider-btn:hover {
-      background: var(--starlight-violet);
-      transform: translateY(-50%) scale(1.08);
-    }
-
-    .prev-btn { left: 24px; }
-    .next-btn { right: 24px; }
-
-    .dots {
-      position: absolute;
-      bottom: 24px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .dot.active {
-      width: 28px;
-      border-radius: 10px;
-      background: var(--text-white);
-    }
-
-    /* Main Sections */
-    .section {
-      position: relative;
-      z-index: 1;
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 85px 24px;
-    }
-
-    .sec-head {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .sec-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      color: var(--text-white);
-      margin-bottom: 10px;
-    }
-
-    .sec-sub {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Search & Filter Toolbar */
-    .toolbar {
+    /* Top Bar */
+    .topbar {
+      max-width: 1220px;
+      margin: 0 auto 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      padding: 9px 20px;
-      border-radius: 50px;
-      border: 1px solid var(--border-subtle);
-      background: var(--midnight-violet);
-      color: var(--text-white);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .filter-pill.active, .filter-pill:hover {
-      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
-      border-color: var(--text-white);
-    }
-
-    .search-box {
-      padding: 10px 18px;
-      border-radius: 50px;
-      border: 1px solid var(--border-subtle);
-      background: var(--midnight-violet);
-      color: var(--text-white);
-      min-width: 240px;
-      outline: none;
-      font-size: 0.9rem;
-    }
-
-    .search-box::placeholder {
-      color: var(--text-muted);
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 26px;
-    }
-
-    .dark-card {
-      background: rgba(39, 28, 54, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-deep);
-      transition: transform 0.3s ease, border-color 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dark-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-
-    .card-top {
-      height: 155px;
-      background: linear-gradient(135deg, var(--obsidian), var(--twilight-purple), var(--starlight-violet));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-white);
-      letter-spacing: 1.5px;
-      text-align: center;
-      padding: 16px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .fav-heart {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(14, 8, 16, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: var(--text-white);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .fav-heart.saved {
-      background: var(--starlight-violet);
-      border-color: var(--text-white);
-    }
-
-    .card-content {
-      padding: 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-cat {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card-content h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      color: var(--text-white);
-      margin-bottom: 10px;
-    }
-
-    .card-content p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .badge-mini {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-white);
-      background: var(--twilight-purple);
-      border: 1px solid var(--border-subtle);
-      padding: 4px 12px;
-      border-radius: 50px;
-    }
-
-    .view-btn {
-      background: none;
-      border: none;
-      color: var(--text-white);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* Interactive Lab Widgets */
-    .dual-widgets {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 28px;
-    }
-
-    .widget-box {
-      background: rgba(39, 28, 54, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow-deep);
-    }
-
-    .widget-box h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--text-white);
-      margin-bottom: 10px;
-    }
-
-    .widget-box p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-      line-height: 1.55;
-    }
-
-    .pipeline-steps {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .step-node {
-      flex: 1;
-      text-align: center;
-      padding: 14px 8px;
-      border-radius: 14px;
-      background: var(--obsidian);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-white);
-      transition: all 0.35s ease;
-    }
-
-    .step-node.active-step {
-      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
-      border-color: var(--text-white);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(107, 78, 144, 0.55);
-    }
-
-    .oracle-card {
-      background: rgba(14, 8, 16, 0.75);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      font-style: italic;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.06rem;
-      color: var(--text-white);
-      line-height: 1.55;
-    }
-
-    /* Leave a Note Guestbook */
-    .guestbook-panel {
-      max-width: 840px;
-      margin: 0 auto;
-      background: rgba(39, 28, 54, 0.85);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      padding: 38px;
-      box-shadow: var(--shadow-deep);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .guestbook-panel input,
-    .guestbook-panel select,
-    .guestbook-panel textarea {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--obsidian);
-      color: var(--text-white);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .guestbook-panel input::placeholder,
-    .guestbook-panel textarea::placeholder {
-      color: var(--text-muted);
-    }
-
-    .guestbook-panel textarea {
-      min-height: 95px;
-      resize: vertical;
-      margin-bottom: 16px;
-    }
-
-    .form-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .notes-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .note-entry {
-      background: rgba(14, 8, 16, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--starlight-violet);
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      animation: fadeUp 0.35s ease;
-    }
-
-    .note-author {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 5px;
-      opacity: 0.9;
-    }
-
-    .note-msg {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .like-pill {
-      background: var(--twilight-purple);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-white);
-      padding: 6px 13px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Floating Ask Luna AI */
-    .ai-fab {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 200;
-      background: linear-gradient(135deg, var(--nebula-purple), var(--starlight-violet));
-      color: var(--text-white);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 14px 26px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 12px 30px rgba(14, 8, 16, 0.85);
-      cursor: pointer;
-      transition: transform 0.25s;
-    }
-
-    .ai-fab:hover {
-      transform: translateY(-3px);
-    }
-
-    .ai-window {
-      position: fixed;
-      bottom: 84px;
-      right: 24px;
-      width: 330px;
-      background: var(--obsidian);
-      color: var(--text-white);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 16px 24px;
+      background: var(--bg-tile);
+      border: 1px solid var(--border-line);
       border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-      z-index: 200;
-      display: none;
-      overflow: hidden;
+      backdrop-filter: blur(12px);
     }
 
-    .ai-window.open {
-      display: block;
-      animation: fadeUp 0.3s ease;
-    }
-
-    .ai-head {
-      background: linear-gradient(90deg, var(--midnight-violet), var(--nebula-purple));
-      padding: 14px 18px;
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
       font-weight: 700;
-      display: flex;
-      justify-content: space-between;
+      color: var(--champagne);
+      letter-spacing: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
       align-items: center;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .ai-content {
-      padding: 18px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .ai-prompts {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .prompt-btn {
-      background: var(--midnight-violet);
-      color: var(--text-white);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+      padding: 7px 16px;
       border-radius: 50px;
-      font-size: 0.78rem;
-      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
-    /* Modals */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 8, 16, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 300;
-      padding: 20px;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.8s infinite;
     }
 
-    .overlay.open {
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .top-actions {
       display: flex;
+      gap: 10px;
     }
 
-    .dialog-box {
-      background: var(--midnight-violet);
-      color: var(--text-white);
-      max-width: 450px;
-      width: 100%;
-      padding: 34px;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      text-align: center;
-      box-shadow: var(--shadow-deep);
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--champagne);
+      border: 1px solid var(--border-line);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
     }
 
-    .dialog-box h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
+    .pill-btn:hover {
+      background: var(--champagne);
+      color: var(--bg-void);
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .tile {
+      background: var(--bg-tile);
+      border: 1px solid var(--border-line);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 213, 165, 0.45);
+      background: var(--bg-tile-hover);
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      color: var(--emerald-glow);
+      font-weight: 700;
       margin-bottom: 12px;
     }
 
-    .dialog-box p {
-      font-size: 0.94rem;
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+      line-height: 1.1;
+      color: var(--champagne);
+      margin-bottom: 16px;
+    }
+
+    .hero-p {
+      color: var(--champagne-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--champagne);
+      color: var(--bg-void);
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Profile & Live Clock Tile */
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .monogram {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--emerald-glow), var(--champagne));
+      color: var(--bg-void);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clock-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      color: var(--champagne);
+      margin: 14px 0 6px;
+    }
+
+    /* Interactive Terminal Tile */
+    .terminal-window {
+      background: #040907;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      min-height: 165px;
+      color: #d1fae5;
+      margin-bottom: 16px;
       line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+    }
+
+    .cmd-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cmd-chip:hover {
+      background: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Focus Pomodoro Timer Tile */
+    .timer-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--champagne);
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Skill Bars */
+    .skill-row {
+      margin-bottom: 16px;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--champagne-soft);
+    }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-glow), var(--champagne));
+      border-radius: 10px;
+    }
+
+    /* Guestbook Tile */
+    .note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .guest-input, .guest-textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .guest-textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .note-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-line);
+      border-left: 3px solid var(--champagne);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .note-card h4 {
+      font-size: 0.85rem;
+      color: var(--champagne);
+      margin-bottom: 4px;
+    }
+
+    .note-card p {
+      font-size: 0.88rem;
+      color: var(--champagne-soft);
+    }
+
+    .heart-btn {
+      background: rgba(243, 213, 165, 0.12);
+      border: 1px solid var(--border-line);
+      color: var(--champagne);
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
 
     footer {
-      position: relative;
-      z-index: 1;
+      max-width: 1220px;
+      margin: 34px auto 0;
       text-align: center;
-      padding: 38px 20px;
-      background: var(--obsidian);
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--champagne-soft);
+      letter-spacing: 1px;
     }
 
-    footer strong {
-      color: var(--text-white);
-    }
-
-    @media (max-width: 760px) {
-      .nav-links { display: none; }
-      .form-row { grid-template-columns: 1fr; }
-      .slider-btn { width: 38px; height: 38px; }
-      .prev-btn { left: 10px; }
-      .next-btn { right: 10px; }
+    @media (max-width: 900px) {
+      .span-8, .span-4, .span-6 { grid-column: span 12; }
+      .note-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <canvas id="star-canvas"></canvas>
-
-  <div class="nebula-ticker">Starry Midnight Edition • Sidra's Cloud &amp; Creative Sanctuary • CI/CD Live</div>
-
-  <header>
-    <a href="#home" class="logo">&#9790; SIDRA</a>
-    <nav class="nav-links">
-      <a href="#collections">Sanctuary</a>
-      <a href="#interactive-lab">Live Lab</a>
-      <a href="#leave-note">Guestbook</a>
-    </nav>
-    <div class="nav-controls">
-      <button class="icon-pill" id="audioBtn" onclick="toggleAudio()">&#9835; Lunar Audio</button>
-      <button class="icon-pill" onclick="openSavedModal()">&#9829; Saved (<span id="favCount">0</span>)</button>
+  <!-- Top Navigation Bar -->
+  <div class="topbar">
+    <div class="brand-title">SIDRA // STUDIO</div>
+    <div class="status-pill"><span class="pulse-dot"></span> CI/CD Pipeline Live on AWS EC2</div>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="togglePalette()">Switch Gold/Emerald</button>
+      <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="pill-btn">GitHub Repo</a>
     </div>
-  </header>
+  </div>
 
-  <!-- Hero Carousel -->
-  <section id="home" class="hero">
-    <button class="slider-btn prev-btn" onclick="moveSlide(-1)" aria-label="Previous">&#10094;</button>
+  <!-- Bento Grid Dashboard -->
+  <main class="bento-grid">
 
-    <div class="slide active">
-      <div class="nebula-badge">Starry Forest Palette • Obsidian &amp; Deep Violet</div>
-      <h1 class="hero-title">Where Midnight Stars Meet Cloud Automation</h1>
-      <p class="hero-desc">
-        Step into Sidra's dark twilight sanctuary — crafted with obsidian shadows, deep nebula purples, interactive tools, and an automated Jenkins &amp; Docker pipeline.
+    <!-- Hero Tile (8 Cols) -->
+    <section class="tile span-8">
+      <div class="eyebrow">Automated Cloud &amp; Creative Architecture</div>
+      <h1 class="hero-h1">Designing Elegant Digital Experiences with Automated DevOps.</h1>
+      <p class="hero-p">
+        Every code commit flows seamlessly from GitHub through Jenkins orchestration and SonarQube quality gates directly into a containerized Docker server.
       </p>
-      <div class="hero-btns">
-        <a href="#collections" class="btn-primary">Explore Sanctuary</a>
-        <a href="#leave-note" class="btn-secondary">Leave a Note</a>
+      <div class="cta-row">
+        <a href="#guestbook" class="btn-gold">Sign the Guestbook</a>
+        <button class="pill-btn" onclick="runCmd('deploy')">Simulate Live Deploy</button>
       </div>
-    </div>
+    </section>
 
-    <div class="slide">
-      <div class="nebula-badge">Zero-Touch DevOps Architecture</div>
-      <h1 class="hero-title">From GitHub Commit to Live Docker Container then Sonarqube</h1>
-      <p class="hero-desc">
-        Every update pushed to GitHub automatically runs SonarQube code quality inspection and deploys live on AWS EC2 Port 80.
-      </p>
-      <div class="hero-btns">
-        <a href="#interactive-lab" class="btn-primary">Run Live Simulator</a>
-        <a href="https://github.com/70174709-art/Jenkins" target="_blank" class="btn-secondary">GitHub Repository</a>
+    <!-- Profile & Live Clock Tile (4 Cols) -->
+    <aside class="tile span-4 profile-box">
+      <div>
+        <div class="monogram">S</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--champagne);">Sidra</h2>
+        <p style="font-size:0.88rem; color:var(--champagne-soft); margin-top:4px;">Cloud &amp; DevOps Engineer</p>
       </div>
-    </div>
-
-    <div class="slide">
-      <div class="nebula-badge">Interactive Community Wall</div>
-      <h1 class="hero-title">Leave Your Mark Under the Starlit Sky</h1>
-      <p class="hero-desc">
-        Sign the persistent guestbook, draw a daily midnight affirmation, or chat with Luna AI in the corner.
-      </p>
-      <div class="hero-btns">
-        <a href="#leave-note" class="btn-primary">Sign Guestbook</a>
-        <a href="#interactive-lab" class="btn-secondary">Night Oracle</a>
+      <div>
+        <div class="clock-display" id="liveClock">00:00:00</div>
+        <div style="font-size:0.78rem; color:var(--emerald-glow); letter-spacing:1.5px;">LAHORE • PKT • LIVE</div>
       </div>
-    </div>
+    </aside>
 
-    <button class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="Next">&#10095;</button>
-
-    <div class="dots">
-      <span class="dot active" onclick="setSlide(0)"></span>
-      <span class="dot" onclick="setSlide(1)"></span>
-      <span class="dot" onclick="setSlide(2)"></span>
-    </div>
-  </section>
-
-  <!-- Searchable & Filterable Showcase -->
-  <section id="collections" class="section">
-    <div class="sec-head">
-      <h2 class="sec-title">Curated Midnight Modules</h2>
-      <p class="sec-sub">Search, filter, or heart your favorite dark aesthetic &amp; cloud creations</p>
-    </div>
-
-    <div class="toolbar">
-      <div class="filter-group">
-        <button class="filter-pill active" onclick="filterCards('all', this)">All Creations</button>
-        <button class="filter-pill" onclick="filterCards('aesthetic', this)">Starlight Studio</button>
-        <button class="filter-pill" onclick="filterCards('devops', this)">CI/CD &amp; Cloud</button>
+    <!-- Interactive DevOps Terminal Tile (6 Cols) -->
+    <section class="tile span-6">
+      <div class="eyebrow">Interactive Pipeline Console</div>
+      <h3 style="font-size:1.25rem; margin-bottom:14px; color:var(--champagne);">Click a Command to Inspect Server</h3>
+      <div class="terminal-window" id="termOutput">
+        <div>$ welcome to sidra-cloud-node (16.178.124.124)</div>
+        <div style="color:#a7f3d0;">&gt; Ready. Click any command chip below to run diagnostics...</div>
       </div>
-      <input type="text" class="search-box" id="searchInput" onkeyup="searchCards()" placeholder="Search modules..." />
-    </div>
+      <div class="cmd-bar">
+        <button class="cmd-chip" onclick="runCmd('git')">git status</button>
+        <button class="cmd-chip" onclick="runCmd('sonar')">sonar-scanner</button>
+        <button class="cmd-chip" onclick="runCmd('docker')">docker ps</button>
+        <button class="cmd-chip" onclick="runCmd('deploy')">deploy --prod</button>
+      </div>
+    </section>
 
-    <div class="grid" id="cardsGrid">
-      <div class="dark-card" data-cat="aesthetic" data-title="Obsidian Pine Elixir">
-        <div class="card-top">
-          Obsidian Night
-          <button class="fav-heart" onclick="toggleSave(this, 'Obsidian Pine Elixir')">&#9825;</button>
+    <!-- Focus Study Timer + Stack Tile (6 Cols) -->
+    <section class="tile span-6">
+      <div class="eyebrow">Productivity &amp; Tech Stack</div>
+      <h3 style="font-size:1.25rem; color:var(--champagne);">25-Min Deep Focus Timer</h3>
+      <div class="timer-num" id="timerDisplay">25:00</div>
+      <div class="timer-controls" style="margin-bottom:24px;">
+        <button class="btn-gold" onclick="startTimer()">Start Focus</button>
+        <button class="pill-btn" onclick="resetTimer()">Reset</button>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-meta"><span>Jenkins &amp; GitHub CI/CD</span><span>95%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:95%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span>Docker &amp; AWS EC2 Deployment</span><span>92%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+      </div>
+      <div class="skill-row" style="margin-bottom:0;">
+        <div class="skill-meta"><span>SonarQube Quality Analysis</span><span>90%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+      </div>
+    </section>
+
+    <!-- Persistent Guestbook Tile (12 Cols) -->
+    <section id="guestbook" class="tile span-12">
+      <div class="eyebrow">Community Wall</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--champagne); margin-bottom:20px;">Leave a Note for Sidra</h2>
+      <div class="note-grid">
+        <div>
+          <input type="text" id="visitorName" class="guest-input" placeholder="Your Name" />
+          <textarea id="visitorNote" class="guest-textarea" placeholder="Write your message or feedback..."></textarea>
+          <button class="btn-gold" onclick="saveNote()">Post to Wall</button>
         </div>
-        <div class="card-content">
-          <div>
-            <div class="card-cat">Starlight Studio</div>
-            <h3>Obsidian Pine Elixir</h3>
-            <p>A calming midnight ritual inspired by quiet forest silhouettes beneath a glowing purple galaxy.</p>
-          </div>
-          <div class="card-bottom">
-            <span class="badge-mini">#0E0810 Dark</span>
-            <button class="view-btn" onclick="openInfo('Obsidian Pine Elixir', 'Crafted around deep obsidian shadows and tranquil twilight vibes for peaceful late-night focus.')">Quick View</button>
-          </div>
-        </div>
+        <div class="notes-list" id="notesContainer"></div>
       </div>
+    </section>
 
-      <div class="dark-card" data-cat="aesthetic" data-title="Nebula Violet Palette">
-        <div class="card-top">
-          Nebula Violet
-          <button class="fav-heart" onclick="toggleSave(this, 'Nebula Violet Palette')">&#9825;</button>
-        </div>
-        <div class="card-content">
-          <div>
-            <div class="card-cat">Starlight Studio</div>
-            <h3>Nebula Violet Palette</h3>
-            <p>Rich twilight indigo, cosmic plum, and starlight violet hues blended into an ultra-dark interface.</p>
-          </div>
-          <div class="card-bottom">
-            <span class="badge-mini">#6B4E90 Glow</span>
-            <button class="view-btn" onclick="openInfo('Nebula Violet Palette', 'Combines all five dark shades from your starry night forest reference with crisp white typography.')">Quick View</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="dark-card" data-cat="devops" data-title="Jenkins CI Orchestrator">
-        <div class="card-top">
-          Jenkins CI
-          <button class="fav-heart" onclick="toggleSave(this, 'Jenkins CI Orchestrator')">&#9825;</button>
-        </div>
-        <div class="card-content">
-          <div>
-            <div class="card-cat">CI/CD &amp; Cloud</div>
-            <h3>Sidra Jenkins CI Orchestrator</h3>
-            <p>Automated pipeline pulling source code from GitHub and running SonarQube quality checks seamlessly.</p>
-          </div>
-          <div class="card-bottom">
-            <span class="badge-mini">Build Passed</span>
-            <button class="view-btn" onclick="openInfo('Jenkins CI Orchestrator', 'Connects GitHub repository updates with automated SonarQube analysis and SSH deployment.')">Inspect Node</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="dark-card" data-cat="devops" data-title="Docker EC2 Cloud Host">
-        <div class="card-top">
-          Docker Cloud
-          <button class="fav-heart" onclick="toggleSave(this, 'Docker EC2 Cloud Host')">&#9825;</button>
-        </div>
-        <div class="card-content">
-          <div>
-            <div class="card-cat">CI/CD &amp; Cloud</div>
-            <h3>Docker EC2 Cloud Host</h3>
-            <p>Containerized web server deployed live on AWS EC2 Port 80 for instant global delivery.</p>
-          </div>
-          <div class="card-bottom">
-            <span class="badge-mini">Port 80 Live</span>
-            <button class="view-btn" onclick="openInfo('Docker EC2 Cloud Host', 'Automatically rebuilds and restarts the live container on every successful Jenkins build.')">Inspect Node</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Live Lab -->
-  <section id="interactive-lab" class="section">
-    <div class="sec-head">
-      <h2 class="sec-title">Interactive Midnight Lab</h2>
-      <p class="sec-sub">Test the automated deployment flow or draw your daily starlight affirmation</p>
-    </div>
-
-    <div class="dual-widgets">
-      <div class="widget-box">
-        <h3>Live CI/CD Pipeline Simulator</h3>
-        <p>Click below to watch how Sidra's code travels automatically from GitHub to the live Docker server.</p>
-        <div class="pipeline-steps">
-          <div class="step-node" id="step0">1. GitHub</div>
-          <div class="step-node" id="step1">2. Jenkins</div>
-          <div class="step-node" id="step2">3. SonarQube</div>
-          <div class="step-node" id="step3">4. Docker</div>
-        </div>
-        <button class="btn-primary" id="simBtn" onclick="runPipelineSim()">Trigger Automated Build</button>
-      </div>
-
-      <div class="widget-box">
-        <h3>Midnight Star Oracle</h3>
-        <p>Tap below to reveal a cosmic message &amp; dark nebula shade for tonight.</p>
-        <div class="oracle-card" id="oracleText">
-          "Beneath a canopy of purple stars, quiet focus turns bold ideas into unstoppable reality." — Shade: #6B4E90
-        </div>
-        <button class="btn-primary" onclick="newOracle()">Draw New Affirmation</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Persistent Leave a Note Guestbook -->
-  <section id="leave-note" class="section">
-    <div class="sec-head">
-      <h2 class="sec-title">Leave a Note</h2>
-      <p class="sec-sub">Write a message on Sidra's Starlit Wall — saved automatically in your browser</p>
-    </div>
-
-    <div class="guestbook-panel">
-      <div class="form-row">
-        <input type="text" id="guestName" placeholder="Your Name (e.g., Hina)" />
-        <select id="guestMood">
-          <option value="Starlight Magic">Mood: Starlight Magic</option>
-          <option value="Love the Dark Theme">Mood: Love the Dark Theme</option>
-          <option value="DevOps Queen">Mood: DevOps Queen</option>
-          <option value="Midnight Nebula">Mood: Midnight Nebula</option>
-        </select>
-      </div>
-      <textarea id="guestMsg" placeholder="Leave a lovely note or feedback here..."></textarea>
-
-      <div class="form-footer">
-        <span id="notesCountLabel" style="font-size:0.86rem; font-weight:600;">2 Notes on the Wall</span>
-        <button class="btn-primary" onclick="addGuestNote()">Post Note to Wall</button>
-      </div>
-
-      <div class="notes-feed" id="notesFeed"></div>
-    </div>
-  </section>
+  </main>
 
   <footer>
-    CRAFTED UNDER THE STARS BY <strong>SIDRA</strong> • GITHUB • JENKINS • SONARQUBE • DOCKER
+    BUILT &amp; AUTOMATED BY <strong>SIDRA</strong> • JENKINS • SONARQUBE • DOCKER
   </footer>
 
-  <!-- Floating Ask Luna AI -->
-  <button class="ai-fab" onclick="toggleLuna()">&#9790; Ask Luna AI</button>
-
-  <div class="ai-window" id="lunaBox">
-    <div class="ai-head">
-      <span>Luna Night Concierge</span>
-      <span style="cursor:pointer;" onclick="toggleLuna()">&#10005;</span>
-    </div>
-    <div class="ai-content" id="lunaReply">
-      Welcome to Sidra's Starry Sanctuary! Ask me anything about this site:
-      <div class="ai-prompts">
-        <button class="prompt-btn" onclick="lunaAsk('colors')">Night Colors</button>
-        <button class="prompt-btn" onclick="lunaAsk('cicd')">CI/CD Setup</button>
-        <button class="prompt-btn" onclick="lunaAsk('audio')">Lunar Audio</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Info & Saved Favorites Modal -->
-  <div class="overlay" id="infoOverlay" onclick="closeInfo()">
-    <div class="dialog-box" onclick="event.stopPropagation()">
-      <h3 id="dialogTitle">Title</h3>
-      <p id="dialogBody">Body</p>
-      <button class="btn-primary" onclick="closeInfo()">Close</button>
-    </div>
-  </div>
-
   <script>
-    // 1. Twinkling Starfield Canvas
-    const canvas = document.getElementById('star-canvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-
-    function initStars() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 110 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.4,
-        alpha: Math.random(),
-        speed: (Math.random() * 0.014) + 0.004
-      }));
+    // 1. Live Digital Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-GB');
     }
-    window.addEventListener('resize', initStars);
-    initStars();
+    setInterval(updateClock, 1000);
+    updateClock();
 
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => {
-        s.alpha += s.speed;
-        if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
-        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * 0.85})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      requestAnimationFrame(drawStars);
-    }
-    drawStars();
-
-    // 2. Hero Carousel
-    let slideIdx = 0;
-    const allSlides = document.querySelectorAll('.slide');
-    const allDots = document.querySelectorAll('.dot');
-
-    function setSlide(n) {
-      allSlides.forEach((s, i) => {
-        s.classList.toggle('active', i === n);
-        allDots[i].classList.toggle('active', i === n);
-      });
-      slideIdx = n;
+    // 2. Theme Toggle (Midnight Emerald <-> Obsidian Gold)
+    function togglePalette() {
+      document.body.classList.toggle('obsidian-gold');
     }
 
-    function moveSlide(dir) {
-      setSlide((slideIdx + dir + allSlides.length) % allSlides.length);
+    // 3. Interactive Terminal Commands
+    const cmdResponses = {
+      git: [
+        '$ git status',
+        'On branch main — Your branch is up to date with origin/main.',
+        'working tree clean (index.html, Dockerfile, Jenkinsfile verified)'
+      ],
+      sonar: [
+        '$ sonar-scanner -Dsonar.projectKey=html-site',
+        'INFO: Analyzing HTML & CSS quality rules...',
+        'SUCCESS: Quality Gate Status = PASSED (0 Bugs, 0 Vulnerabilities)'
+      ],
+      docker: [
+        '$ docker ps',
+        'CONTAINER ID   IMAGE       STATUS         PORTS',
+        'a8f92c14e901   html-site   Up 2 hours     0.0.0.0:80->80/tcp'
+      ],
+      deploy: [
+        '$ ./jenkins-deploy.sh',
+        '[1/3] Pulling latest commit from 70174709-art/Jenkins...',
+        '[2/3] Building Docker image html-site:latest...',
+        '[3/3] Live deployment active on Port 80!'
+      ]
+    };
+
+    function runCmd(key) {
+      const box = document.getElementById('termOutput');
+      box.innerHTML = cmdResponses[key]
+        .map((line, i) => `<div style="color:${i === 0 ? '#f3d5a5' : '#a7f3d0'};">${line}</div>`)
+        .join('');
     }
 
-    setInterval(() => moveSlide(1), 7000);
+    // 4. Focus Timer
+    let secondsLeft = 25 * 60;
+    let timerInterval = null;
 
-    // 3. Ambient Lunar Audio Synthesizer
-    let audioCtx = null;
-    let isPlaying = false;
-    let oscNodes = [];
-
-    function toggleAudio() {
-      const btn = document.getElementById('audioBtn');
-      if (!isPlaying) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const freqs = [196.00, 246.94, 293.66, 369.99];
-        freqs.forEach(f => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = f;
-          gain.gain.value = 0.018;
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          oscNodes.push(osc);
-        });
-        isPlaying = true;
-        btn.innerHTML = '&#9724; Pause Audio';
-      } else {
-        oscNodes.forEach(o => o.stop());
-        oscNodes = [];
-        if (audioCtx) audioCtx.close();
-        isPlaying = false;
-        btn.innerHTML = '&#9835; Lunar Audio';
-      }
+    function renderTimer() {
+      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const secs = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
     }
 
-    // 4. Filter, Search & Saved Favorites
-    let savedList = [];
-
-    function filterCards(cat, btn) {
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.dark-card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-      });
-    }
-
-    function searchCards() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      document.querySelectorAll('.dark-card').forEach(card => {
-        const title = card.dataset.title.toLowerCase();
-        card.style.display = title.includes(q) ? 'flex' : 'none';
-      });
-    }
-
-    function toggleSave(btn, itemName) {
-      btn.classList.toggle('saved');
-      if (btn.classList.contains('saved')) {
-        btn.innerHTML = '&#9829;';
-        if (!savedList.includes(itemName)) savedList.push(itemName);
-      } else {
-        btn.innerHTML = '&#9825;';
-        savedList = savedList.filter(i => i !== itemName);
-      }
-      document.getElementById('favCount').textContent = savedList.length;
-    }
-
-    function openSavedModal() {
-      const msg = savedList.length
-        ? 'Your Saved Favorites: ' + savedList.join(' • ')
-        : 'You have not saved any items yet. Tap the heart icon on any card to add it here!';
-      openInfo('Saved Starlit Favorites', msg);
-    }
-
-    // 5. CI/CD Pipeline Live Simulator
-    function runPipelineSim() {
-      const btn = document.getElementById('simBtn');
-      btn.disabled = true;
-      btn.textContent = 'Running Pipeline...';
-      for (let i = 0; i < 4; i++) document.getElementById('step' + i).classList.remove('active-step');
-
-      let current = 0;
-      const interval = setInterval(() => {
-        document.getElementById('step' + current).classList.add('active-step');
-        current++;
-        if (current === 4) {
-          clearInterval(interval);
-          btn.disabled = false;
-          btn.textContent = 'Build Passed! Run Again';
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
         }
-      }, 650);
+      }, 1000);
     }
 
-    // 6. Midnight Star Oracle
-    const oracles = [
-      '"Beneath a canopy of purple stars, quiet focus turns bold ideas into unstoppable reality." — Shade: #6B4E90',
-      '"Like a seamless deployment, every small step you take tonight aligns into effortless magic." — Shade: #4E376E',
-      '"In the stillness of obsidian midnight, your brightest breakthroughs are born." — Shade: #3A2952',
-      '"Stay grounded like tall forest pines and luminous like the Milky Way." — Shade: #271C36'
-    ];
-
-    function newOracle() {
-      const box = document.getElementById('oracleText');
-      box.textContent = oracles[Math.floor(Math.random() * oracles.length)];
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      secondsLeft = 25 * 60;
+      renderTimer();
     }
 
-    // 7. Persistent Leave a Note Guestbook
-    const initialNotes = [
-      { name: 'Sidra', mood: 'DevOps Queen', text: 'Deployed automatically using GitHub, Jenkins, SonarQube & Docker in full starry dark mode!', likes: 8 },
-      { name: 'Night Visitor', mood: 'Love the Dark Theme', text: 'The obsidian black and deep purple starry forest theme with white text looks super sleek!', likes: 5 }
+    // 5. Persistent Guestbook
+    const starterNotes = [
+      { name: 'Sidra', msg: 'Welcome to my Bento Grid CI/CD dashboard! Automated via Jenkins & Docker.', likes: 6 },
+      { name: 'Visitor', msg: 'Love the interactive terminal and emerald-gold bento layout!', likes: 3 }
     ];
 
-    let guestNotes = JSON.parse(localStorage.getItem('sidra_starry_notes')) || initialNotes;
+    let notesData = JSON.parse(localStorage.getItem('sidra_bento_notes')) || starterNotes;
 
-    function renderGuestNotes() {
-      const feed = document.getElementById('notesFeed');
-      feed.innerHTML = '';
-      guestNotes.forEach((item, index) => {
+    function renderNotes() {
+      const container = document.getElementById('notesContainer');
+      container.innerHTML = '';
+      notesData.forEach((n, idx) => {
         const div = document.createElement('div');
-        div.className = 'note-entry';
+        div.className = 'note-card';
         div.innerHTML = `
           <div>
-            <div class="note-author">${safeText(item.name)} • ${safeText(item.mood)}</div>
-            <div class="note-msg">${safeText(item.text)}</div>
+            <h4>${escapeHtml(n.name)}</h4>
+            <p>${escapeHtml(n.msg)}</p>
           </div>
-          <button class="like-pill" onclick="heartNote(${index})">&#9829; ${item.likes}</button>
+          <button class="heart-btn" onclick="likeItem(${idx})">&#9829; ${n.likes}</button>
         `;
-        feed.appendChild(div);
+        container.appendChild(div);
       });
-      document.getElementById('notesCountLabel').textContent = `${guestNotes.length} Note${guestNotes.length === 1 ? '' : 's'} on the Wall`;
     }
 
-    function addGuestNote() {
-      const nameEl = document.getElementById('guestName');
-      const moodEl = document.getElementById('guestMood');
-      const msgEl = document.getElementById('guestMsg');
+    function saveNote() {
+      const nameInput = document.getElementById('visitorName');
+      const msgInput = document.getElementById('visitorNote');
+      const name = nameInput.value.trim() || 'Guest';
+      const msg = msgInput.value.trim();
+      if (!msg) return;
 
-      const name = nameEl.value.trim() || 'Starlight Guest';
-      const text = msgEl.value.trim();
-      if (!text) return;
-
-      guestNotes.unshift({ name, mood: moodEl.value, text, likes: 1 });
-      localStorage.setItem('sidra_starry_notes', JSON.stringify(guestNotes));
-      nameEl.value = '';
-      msgEl.value = '';
-      renderGuestNotes();
+      notesData.unshift({ name, msg, likes: 1 });
+      localStorage.setItem('sidra_bento_notes', JSON.stringify(notesData));
+      nameInput.value = '';
+      msgInput.value = '';
+      renderNotes();
     }
 
-    function heartNote(idx) {
-      guestNotes[idx].likes += 1;
-      localStorage.setItem('sidra_starry_notes', JSON.stringify(guestNotes));
-      renderGuestNotes();
+    function likeItem(index) {
+      notesData[index].likes += 1;
+      localStorage.setItem('sidra_bento_notes', JSON.stringify(notesData));
+      renderNotes();
     }
 
-    function safeText(str) {
-      return str.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    renderGuestNotes();
-
-    // 8. Modals & Luna AI
-    function openInfo(title, body) {
-      document.getElementById('dialogTitle').textContent = title;
-      document.getElementById('dialogBody').textContent = body;
-      document.getElementById('infoOverlay').classList.add('open');
-    }
-
-    function closeInfo() {
-      document.getElementById('infoOverlay').classList.remove('open');
-    }
-
-    function toggleLuna() {
-      document.getElementById('lunaBox').classList.toggle('open');
-    }
-
-    function lunaAsk(topic) {
-      const reply = document.getElementById('lunaReply');
-      let ans = '';
-      if (topic === 'colors') ans = 'Styled exclusively in your dark starry palette: #0E0810, #271C36, #3A2952, #4E376E, and #6B4E90 with crisp #FFFFFF text!';
-      if (topic === 'cicd') ans = 'Automated end-to-end: GitHub pushes trigger Jenkins builds, SonarQube code scans, and live Docker deployment on AWS EC2.';
-      if (topic === 'audio') ans = 'Tap "Lunar Audio" in the top bar to play a soothing dark ambient synth chord in your browser!';
-      reply.innerHTML = `${ans}<div class="ai-prompts"><button class="prompt-btn" onclick="lunaAsk('colors')">Night Colors</button><button class="prompt-btn" onclick="lunaAsk('cicd')">CI/CD Setup</button></div>`;
-    }
+    renderNotes();
   </script>
 </body>
 </html>
